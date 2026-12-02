@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum Etos Kerja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#3b2414; --brown2:#5a3820; --brown3:#7a5232;
+  --gold:#c9a24b; --gold2:#e8c875; --cream:#f6ecd7; --cream2:#efe0c0; --white:#fffdf7;
+  --ok:#2f7a4d; --bad:#a63d2f;
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23c9a24b' stroke-opacity='.22' stroke-width='1'%3E%3Cpath d='M30 4l7 14 15-4-4 15 14 7-14 7 4 15-15-4-7 14-7-14-15 4 4-15-14-7 14-7-4-15 15 4z'/%3E%3Ccircle cx='30' cy='30' r='6'/%3E%3C/g%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;background:var(--cream);color:var(--brown);line-height:1.75;font-size:17px;min-height:100vh}
+h1,h2,h3,h4{font-family:'Cinzel',Georgia,serif;font-weight:700;line-height:1.25}
+.arab{font-family:'Amiri',serif;direction:rtl;text-align:center;font-size:2rem;line-height:2.3;color:var(--brown)}
+button{font-family:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* ===== Header ===== */
+header.top{position:sticky;top:0;z-index:50;background:linear-gradient(var(--brown),#2a190d);border-bottom:2px solid var(--gold);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+body.guru header.top{background:linear-gradient(#0f3a3a,#082626)}
+.top-in{max-width:1180px;margin:auto;padding:8px 14px;display:flex;align-items:center;gap:12px}
+.brand{font-family:'Cinzel',serif;color:var(--gold2);font-size:1rem;letter-spacing:2px;white-space:nowrap;cursor:pointer;background:none;border:none}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin;padding:4px 0}
+nav button{background:transparent;border:1px solid transparent;color:var(--cream2);padding:6px 12px;border-radius:20px;font-size:.82rem;white-space:nowrap;transition:.25s}
+nav button:hover{border-color:var(--gold);color:var(--gold2)}
+nav button.active{background:var(--gold);color:var(--brown);font-weight:600}
+nav button.done::after{content:" ✓";color:var(--gold2)}
+nav button.active.done::after{color:var(--brown)}
+.prog{display:flex;align-items:center;gap:8px;color:var(--cream2);font-size:.78rem;white-space:nowrap}
+.bar{width:90px;height:8px;background:#00000055;border-radius:6px;overflow:hidden;border:1px solid var(--gold)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .6s}
+.chip{color:var(--gold2);font-size:.78rem;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.out{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:16px;padding:4px 12px;font-size:.78rem;white-space:nowrap}
+.out:hover{background:var(--gold);color:var(--brown)}
+@media(max-width:760px){.brand,.chip{display:none}.bar{width:50px}}
+
+/* ===== Pages ===== */
+.page{display:none;animation:fade .6s ease}
+.page.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.wrap{max-width:1000px;margin:auto;padding:30px 18px 60px}
+.pattern-bg{background-image:var(--pattern);background-color:var(--cream)}
+
+/* ===== Gerbang masuk ===== */
+#gate{min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#6a4426 0%,#2a190d 70%);color:var(--cream);position:relative;overflow:hidden}
+#gate::before{content:"";position:absolute;inset:0;background-image:var(--pattern);opacity:.7;pointer-events:none}
+.gstep{display:none;position:relative;max-width:900px;margin:auto;padding:22px 18px 50px;text-align:center;animation:fade .6s}
+.gstep.show{display:block}
+.gstep .hsvg{width:100%;max-width:440px;height:auto;filter:drop-shadow(0 10px 30px #000a)}
+.gate-theme{display:inline-block;border:2px solid var(--gold);color:var(--gold2);padding:5px 20px;border-radius:30px;font-family:'Cinzel',serif;font-size:.82rem;letter-spacing:1.5px;margin:6px 4px;background:#00000033}
+.gstep .kicker{font-family:'Cinzel',serif;letter-spacing:4px;color:var(--gold2);font-size:.8rem;margin-top:6px}
+.gstep h1{font-size:clamp(1.5rem,4.6vw,2.7rem);color:var(--gold2);letter-spacing:2px;text-shadow:0 0 28px #e8c87588;margin:10px 0 8px}
+.gstep h2.sub{font-family:'Lora',serif;font-style:italic;font-weight:400;font-size:1.05rem;color:var(--cream);margin:6px 0}
+.author{margin:10px 0 22px;color:var(--cream2);font-size:1.05rem}
+.author b{color:var(--gold2);font-family:'Cinzel',serif;letter-spacing:1px}
+.rolegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:640px;margin:24px auto}
+.rolecard{background:var(--white);color:var(--brown);border:3px solid var(--gold);border-radius:16px;padding:26px 18px;cursor:pointer;transition:.3s}
+.rolecard:hover{transform:translateY(-6px);box-shadow:0 14px 30px #000a}
+.rolecard .em{font-size:3rem;display:block}
+.rolecard h3{margin:8px 0 4px;font-size:1.3rem}
+.rolecard p{font-size:.9rem}
+.formbox{background:var(--white);color:var(--brown);border:3px solid var(--gold);border-radius:16px;max-width:480px;margin:20px auto;padding:24px;text-align:left}
+.formbox h3{text-align:center;margin-bottom:4px}
+.formbox label{font-weight:600;display:block;margin-top:12px}
+.formbox input{width:100%;padding:11px 14px;border:2px solid var(--gold);border-radius:10px;font-family:inherit;font-size:1rem;background:var(--cream);color:var(--brown);margin-top:4px}
+.formbox .err{color:var(--bad);font-size:.9rem;margin-top:8px;min-height:1.3em}
+.formbox .hint{font-size:.85rem;color:var(--brown3);margin-top:6px}
+
+/* ===== Buttons ===== */
+.btn{display:inline-block;border:none;padding:13px 30px;border-radius:40px;font-family:'Cinzel',serif;font-weight:700;letter-spacing:1.5px;font-size:.95rem;transition:.3s;margin:5px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--brown);box-shadow:0 6px 20px #c9a24b55}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 10px 28px #c9a24b99}
+.btn-line{background:transparent;color:var(--gold2);border:2px solid var(--gold)}
+.btn-line:hover{background:var(--gold);color:var(--brown)}
+.btn-dark{background:var(--brown);color:var(--gold2);border:2px solid var(--gold)}
+.btn-dark:hover{background:var(--brown2)}
+.btn-teal{background:#1f6f6f;color:#fff;border:2px solid #0f3a3a}
+.btn-teal:hover{background:#17595a}
+.btn-red{background:#a63d2f;color:#fff;border:2px solid #7a2a20}
+.btn-sm{padding:6px 14px;font-size:.74rem;margin:2px;letter-spacing:.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.glow{animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.swing{transform-origin:top center;animation:swing 5s ease-in-out infinite}
+@keyframes swing{50%{transform:rotate(2.5deg)}}
+
+/* ===== Map ===== */
+.title-block{text-align:center;margin-bottom:26px}
+.title-block h2{font-size:clamp(1.5rem,4vw,2.3rem)}
+.title-block .orn{color:var(--gold);letter-spacing:8px;margin:6px 0}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.room-card{background:var(--white);border:2px solid var(--gold);border-radius:14px;overflow:hidden;cursor:pointer;transition:.35s;box-shadow:0 6px 18px #3b241422;text-align:left;font-family:inherit;color:inherit;display:block;width:100%}
+.room-card:hover{transform:translateY(-6px);box-shadow:0 14px 30px #3b241455}
+.room-card .ill{background:linear-gradient(#4a2d18,#2f1c0e);padding:8px}
+.room-card .ill svg{width:100%;height:150px;display:block}
+.room-card .tx{padding:14px 18px 18px}
+.room-card small{color:var(--brown3);letter-spacing:2px;font-family:'Cinzel',serif;font-size:.75rem}
+.room-card h3{font-size:1.1rem;margin:3px 0 6px}
+.room-card p{font-size:.92rem}
+.room-card .badge{float:right;background:var(--ok);color:#fff;border-radius:12px;font-size:.7rem;padding:1px 9px;font-family:sans-serif}
+
+/* ===== Room header ===== */
+.room-hero{background:linear-gradient(#3b2414,#53341d);color:var(--cream);text-align:center;padding:26px 16px 22px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+.room-hero::before{content:"";position:absolute;inset:0;background-image:var(--pattern);opacity:.6}
+.room-hero>*{position:relative}
+.room-hero svg{width:100%;max-width:520px;height:auto;margin:auto;display:block}
+.room-hero small{font-family:'Cinzel',serif;color:var(--gold2);letter-spacing:4px}
+.room-hero h2{font-size:clamp(1.5rem,4.5vw,2.4rem);color:var(--gold2);margin:4px 0}
+.room-hero p{max-width:640px;margin:6px auto 0;color:var(--cream2);font-size:.97rem}
+
+/* ===== Content ===== */
+.panel{background:var(--white);border:1px solid #c9a24b88;border-left:6px solid var(--gold);border-radius:10px;padding:22px 24px;margin:22px 0;box-shadow:0 4px 14px #3b24141a}
+.panel h3{font-size:1.2rem;margin-bottom:10px;color:var(--brown2)}
+.panel p{margin-bottom:10px}
+.panel ul{margin:8px 0 8px 22px}
+.panel li{margin-bottom:6px}
+.ayat{background:linear-gradient(135deg,#3b2414,#59381f);color:var(--cream);border-radius:14px;padding:22px 24px;margin:24px 0;border:2px solid var(--gold);box-shadow:0 8px 24px #3b241455;position:relative}
+.ayat .ref{font-family:'Cinzel',serif;color:var(--gold2);letter-spacing:2px;font-size:.85rem;text-align:center}
+.ayat .arab{color:var(--gold2);font-size:clamp(1.5rem,4.2vw,2.3rem)}
+.ayat .trans{font-style:italic;text-align:center;margin-top:8px}
+.ayat .tafsir{background:#00000030;border-radius:8px;padding:12px 16px;margin-top:14px;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cmp{border-radius:10px;padding:18px;border:2px solid}
+.cmp.good{background:#e9f3e8;border-color:var(--ok)}
+.cmp.bad{background:#f7e6e1;border-color:var(--bad)}
+.cmp h4{margin-bottom:8px;font-size:1rem}
+.flow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px 0}
+.flow .step{background:var(--brown);color:var(--gold2);border:2px solid var(--gold);border-radius:30px;padding:8px 18px;font-family:'Cinzel',serif;font-size:.9rem}
+.flow .ar{color:var(--gold);font-size:1.4rem}
+.nav-room{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:20px;border-top:2px dashed var(--gold)}
+
+/* Accordion values */
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.val{background:var(--white);border:2px solid var(--gold);border-radius:12px;overflow:hidden;transition:.3s}
+.val button.hd{width:100%;text-align:left;background:linear-gradient(135deg,var(--brown2),var(--brown));color:var(--gold2);border:none;padding:14px 16px;display:flex;align-items:center;gap:12px;font-family:'Cinzel',serif;font-size:1rem}
+.val .no{background:var(--gold);color:var(--brown);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}
+.val .pl{margin-left:auto;transition:.3s;font-size:1.3rem}
+.val.open .pl{transform:rotate(45deg)}
+.val .bd{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.val .bd div{padding:14px 18px 6px}
+.val .bd .ex{background:var(--cream);border-left:4px solid var(--gold);padding:10px 14px;margin:8px 0 14px;font-size:.93rem;border-radius:0 8px 8px 0}
+
+/* Video */
+.video{background:#1b0f07;border:3px solid var(--gold);border-radius:12px;padding:12px;margin:22px 0}
+.video .frame{position:relative;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .ctl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.video .cap{color:var(--cream2);font-size:.85rem;margin-top:8px}
+.video .btn{padding:8px 18px;font-size:.78rem;margin:0}
+
+/* Tokoh */
+.tokoh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.tokoh{background:var(--white);border:2px solid var(--gold);border-radius:14px;overflow:hidden;cursor:pointer;transition:.35s;text-align:center;padding-bottom:16px;font-family:inherit;color:inherit}
+.tokoh:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 14px 28px #3b241455}
+.frame-pic{background:linear-gradient(#3b2414,#2a190d);padding:16px;border-bottom:3px solid var(--gold)}
+.frame-pic svg{width:170px;height:204px;border:4px double var(--gold);border-radius:6px;display:inline-block}
+.figbig svg{width:200px;height:240px;border:4px double var(--gold);border-radius:8px;display:block;margin:0 auto 12px}
+.tokoh h3{margin:12px 8px 2px;font-size:1.15rem}
+.tokoh .yr{color:var(--brown3);font-size:.85rem}
+.tokoh .hint{display:inline-block;margin-top:8px;font-size:.78rem;color:var(--brown);background:var(--gold2);border-radius:14px;padding:2px 12px}
+.modal{position:fixed;inset:0;background:#000a;z-index:100;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:20px}
+.modal.show{display:flex;animation:fade .4s}
+.modal .box{background:var(--white);border:3px solid var(--gold);border-radius:14px;max-width:720px;width:100%;padding:26px;position:relative;margin:auto}
+.modal .box.wide{max-width:880px}
+.modal .x{position:absolute;top:10px;right:14px;background:var(--brown);color:var(--gold2);border:none;border-radius:50%;width:36px;height:36px;font-size:1.2rem}
+.modal h3{font-size:1.5rem;color:var(--brown2)}
+.modal h4{margin:16px 0 4px;color:var(--brown3);font-size:1rem}
+.modal .nilai{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.modal .nilai span{background:var(--brown);color:var(--gold2);padding:3px 14px;border-radius:16px;font-size:.85rem}
+
+/* Animasi tokoh */
+.bob{transform-origin:100px 140px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(1.5deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.arm1{animation:arm1 2.6s ease-in-out infinite}
+@keyframes arm1{50%{transform:rotate(-10deg)}}
+.arm2{animation:arm2 3s ease-in-out infinite}
+@keyframes arm2{50%{transform:rotate(7deg)}}
+.write{animation:write 1.5s ease-in-out infinite}
+@keyframes write{50%{transform:rotate(16deg)}}
+.rise{animation:rise 2.8s ease-in infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
+.floatnum{animation:floatnum 4s ease-in-out infinite}
+@keyframes floatnum{0%{transform:translateY(8px);opacity:0}30%{opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.beam{stroke-dasharray:6 6;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.twinkle{animation:glow 2.4s ease-in-out infinite}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.pg{transform-box:fill-box;transform-origin:left center;animation:flip 1.8s ease-in-out infinite alternate}
+@keyframes flip{0%,25%{transform:scaleX(1)}75%,100%{transform:scaleX(-1)}}
+
+/* Evaluasi */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0 20px}
+.tabs button{background:var(--white);border:2px solid var(--gold);color:var(--brown);padding:8px 18px;border-radius:30px;font-family:'Cinzel',serif;font-size:.85rem;transition:.25s}
+.tabs button.active{background:var(--brown);color:var(--gold2)}
+.tabs button.ok::after{content:" ✓";color:var(--ok)}
+.tabs button.active.ok::after{color:var(--gold2)}
+.etab{display:none}.etab.show{display:block;animation:fade .5s}
+.qbox{background:var(--white);border:2px solid var(--gold);border-radius:14px;padding:22px}
+.qmeta{display:flex;justify-content:space-between;font-family:'Cinzel',serif;font-size:.85rem;color:var(--brown3);margin-bottom:8px}
+.qbar{height:6px;background:var(--cream2);border-radius:4px;overflow:hidden;margin-bottom:14px}
+.qbar i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.q{font-size:1.08rem;font-weight:600;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:var(--cream);border:2px solid #c9a24b88;border-radius:10px;padding:11px 16px;margin:8px 0;font-size:.97rem;color:var(--brown);transition:.2s}
+.opt:hover:not(:disabled){border-color:var(--gold);background:var(--cream2);transform:translateX(4px)}
+.opt.right{background:#dcefd9;border-color:var(--ok)}
+.opt.wrong{background:#f4d9d3;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 16px;border-radius:10px;font-size:.94rem}
+.fb.ok{background:#e1f1de;border-left:5px solid var(--ok)}
+.fb.no{background:#f7e2dd;border-left:5px solid var(--bad)}
+.tf{background:var(--white);border:2px solid var(--gold);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.tf .btns{display:flex;gap:10px;margin-top:8px}
+.tf .btns button{flex:1;padding:8px;border-radius:8px;border:2px solid var(--gold);background:var(--cream);font-weight:600;color:var(--brown)}
+.tf .btns button.right{background:#dcefd9;border-color:var(--ok)}
+.tf .btns button.wrong{background:#f4d9d3;border-color:var(--bad)}
+.case{background:var(--white);border:2px solid var(--gold);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.case .sk{background:var(--cream);padding:12px 16px;border-left:5px solid var(--gold);border-radius:0 8px 8px 0;margin:8px 0 12px;font-style:italic}
+textarea{width:100%;min-height:90px;padding:12px;border:2px solid var(--gold);border-radius:10px;background:var(--white);font-family:inherit;font-size:.97rem;color:var(--brown);resize:vertical;margin:6px 0 16px}
+.refl label{font-weight:600;display:block}
+.score-big{font-family:'Cinzel',serif;font-size:3rem;color:var(--brown2);text-align:center}
+.result{background:linear-gradient(135deg,#3b2414,#5a3820);color:var(--cream);border:3px solid var(--gold);border-radius:16px;padding:28px 24px;margin-top:26px;text-align:center}
+.result h3{color:var(--gold2);font-size:1.6rem}
+.result .rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:18px 0}
+.result .rows div{background:#00000033;border:1px solid var(--gold);border-radius:10px;padding:10px}
+.result .rows b{display:block;font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold2)}
+.result .mot{background:#00000033;border-radius:10px;padding:14px 18px;margin-top:10px;font-style:italic}
+.pill{display:inline-block;background:var(--gold2);color:var(--brown);border-radius:20px;padding:2px 14px;font-size:.85rem;font-weight:600}
+
+/* Dashboard siswa */
+.dash-top{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:linear-gradient(135deg,#3b2414,#5a3820);color:var(--cream);border:3px solid var(--gold);border-radius:16px;padding:22px 26px}
+.dash-top h3{color:var(--gold2);font-size:1.4rem}
+@media(max-width:640px){.dash-top{grid-template-columns:1fr;text-align:center;justify-items:center}}
+.ring{position:relative;width:150px;height:150px}
+.ring svg{transform:rotate(-90deg)}
+.ring .pc{position:absolute;inset:0;display:grid;place-items:center;font-family:'Cinzel',serif;font-size:2rem;color:var(--gold2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:18px 0}
+.stat{background:var(--white);border:2px solid var(--gold);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-family:'Cinzel',serif;font-size:1.7rem;color:var(--brown2)}
+.stat span{font-size:.85rem}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.chk .ci{background:var(--white);border:2px solid #c9a24b88;border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:center;text-align:left;color:var(--brown);font-size:.93rem;transition:.2s}
+.chk .ci:hover{border-color:var(--gold);transform:translateX(3px)}
+.chk .ci.ok{border-color:var(--ok);background:#e9f3e8}
+.chk .ic{width:24px;height:24px;border-radius:50%;background:var(--cream2);display:grid;place-items:center;font-size:.8rem;flex:none}
+.chk .ci.ok .ic{background:var(--ok);color:#fff}
+
+/* Panel guru */
+.gtop{background:linear-gradient(135deg,#0f3a3a,#1f6f6f);color:#e6fff8;border:3px solid var(--gold);border-radius:16px;padding:22px 26px}
+.gtop small{font-family:'Cinzel',serif;letter-spacing:4px;color:var(--gold2)}
+.gtop h2{font-size:clamp(1.4rem,3.6vw,2rem);margin:4px 0}
+.gstats .stat{border-color:#1f6f6f}
+.gstats .stat b{color:#0f5f5f}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar input[type=search]{flex:1;min-width:200px;padding:9px 14px;border:2px solid #1f6f6f;border-radius:20px;font-family:inherit;background:#fff;color:var(--brown)}
+.gtable-wrap{overflow-x:auto;background:#fff;border:2px solid #1f6f6f;border-radius:12px}
+table.gt{border-collapse:collapse;width:100%;min-width:900px;font-size:.9rem}
+.gt th{background:#0f3a3a;color:#e6fff8;font-family:'Cinzel',serif;font-size:.74rem;letter-spacing:1px;padding:10px 8px;text-align:left}
+.gt td{padding:9px 8px;border-bottom:1px solid #d9cfae;vertical-align:middle}
+.gt tr:hover td{background:#eef7f4}
+.mini{display:inline-block;width:70px;height:8px;background:#ddd;border-radius:5px;overflow:hidden;vertical-align:middle;margin-right:6px}
+.mini i{display:block;height:100%;background:#1f9d78}
+.st{display:inline-block;border-radius:12px;padding:1px 10px;font-size:.75rem;font-family:sans-serif;font-weight:600}
+.st.s0{background:#e6e6e6;color:#555}.st.s1{background:#fff0c9;color:#7a5a00}.st.s2{background:#d6f0e0;color:#17623b}
+.note{font-size:.85rem;margin-top:12px;color:var(--brown3)}
+.ai{border:2px solid #c9a24b88;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.93rem;background:#fff}
+.ai.ok{background:#e9f3e8;border-color:var(--ok)}
+.ai.no{background:#f7e6e1;border-color:var(--bad)}
+.ai.na{background:#eee;border-color:#bbb}
+.modal .gh{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:12px 0}
+.modal .gh div{background:#eef7f4;border:2px solid #1f6f6f;border-radius:10px;padding:8px;text-align:center;font-size:.85rem}
+.modal .gh b{display:block;font-family:'Cinzel',serif;font-size:1.3rem;color:#0f5f5f}
+
+/* ===== Animasi elemen ===== */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rvin .7s ease backwards}
+@keyframes rvin{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.gstep .hsvg{animation:floaty 6s ease-in-out infinite}
+.room-hero svg{animation:floaty 7s ease-in-out infinite}
+.btn-gold{position:relative;overflow:hidden}
+.btn-gold::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#fff8,transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.gate-theme{animation:glowb 3s ease-in-out infinite}
+@keyframes glowb{50%{box-shadow:0 0 18px #e8c87599}}
+.gstep h1{animation:hglow 4s ease-in-out infinite}
+@keyframes hglow{50%{text-shadow:0 0 42px #e8c875cc}}
+.rolecard .em{display:inline-block;animation:wig 3s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.rolecard:hover .em{animation-duration:.6s}
+.ayat .arab{animation:arabglow 5s ease-in-out infinite}
+@keyframes arabglow{50%{text-shadow:0 0 18px #e8c87588}}
+.title-block .orn{animation:orn 4s ease-in-out infinite}
+@keyframes orn{50%{letter-spacing:14px;opacity:.7}}
+.room-card .ill svg{transition:transform .5s}
+.room-card:hover .ill svg{transform:scale(1.07)}
+.panel{transition:transform .3s,box-shadow .3s}
+.panel:hover{transform:translateY(-3px);box-shadow:0 10px 24px #3b241430}
+.stat{transition:transform .3s}
+.stat:hover{transform:translateY(-4px)}
+nav button.active{animation:navp 2.5s ease-in-out infinite}
+@keyframes navp{50%{box-shadow:0 0 12px #e8c875aa}}
+.fb{animation:fbin .5s ease}
+@keyframes fbin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fb.no{animation:fbshake .6s ease}
+@keyframes fbshake{0%{opacity:0}20%{opacity:1;transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}100%{transform:none;opacity:1}}
+.sparkle{position:absolute;bottom:-30px;color:var(--gold2);opacity:0;animation:spark linear infinite;pointer-events:none}
+@keyframes spark{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-105vh) rotate(360deg);opacity:0}}
+.lantern{position:absolute;top:0;transform-origin:top center;animation:swing 4.5s ease-in-out infinite;pointer-events:none;text-align:center}
+@media(max-width:600px){.lantern{display:none}}
+
+/* Efek jawaban */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:300;overflow:hidden}
+.cf{position:absolute;width:10px;height:14px;border-radius:2px;opacity:0;animation:cf 1.5s ease-out forwards}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) rotate(0)}55%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(calc(var(--rot)/2))}100%{opacity:0;transform:translate(var(--dx),var(--dy2)) rotate(var(--rot))}}
+.emo{position:absolute;font-size:2.2rem;animation:emo 1.2s ease-out forwards}
+@keyframes emo{0%{opacity:0;transform:translate(-50%,-30%) scale(.4)}20%{opacity:1;transform:translate(-50%,-90%) scale(1.3)}100%{opacity:0;transform:translate(-50%,-240%) scale(1)}}
+
+/* Tombol musik & suara */
+#fab{position:fixed;right:14px;bottom:14px;z-index:250;display:flex;gap:8px}
+#fab button{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:linear-gradient(#3b2414,#2a190d);color:var(--gold2);font-size:1.2rem;box-shadow:0 4px 14px #0008;transition:.3s}
+#fab button:hover{transform:scale(1.12)}
+#fab button.off{opacity:.55;filter:grayscale(1)}
+#fab button.playing{animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.12);box-shadow:0 0 18px #e8c875aa}}
+
+ol.tp{list-style:none;counter-reset:tp;margin:6px 0 0}
+ol.tp li{counter-increment:tp;display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+ol.tp li::before{content:counter(tp);flex:none;width:34px;height:34px;border-radius:50%;background:var(--brown);color:var(--gold2);display:grid;place-items:center;font-family:'Cinzel',serif;font-weight:700;border:2px solid var(--gold)}
+ol.tp .rm{display:inline-block;margin-left:8px;background:var(--gold2);color:var(--brown);border-radius:12px;padding:0 10px;font-size:.78rem;font-weight:600;white-space:nowrap}
+.gt td.act span,.gt td span{white-space:nowrap}
+@media(max-width:760px){
+  .wrap{padding:22px 14px 70px}
+  .toolbar .btn-sm{flex:1 1 44%;padding:10px 8px;font-size:.78rem}
+  .gtable-wrap{border:none;background:transparent;overflow:visible}
+  table.gt,.gt tbody,.gt tr,.gt td{display:block;min-width:0;width:100%}
+  .gt thead{display:none}
+  .gt tr{background:#fff;border:2px solid #1f6f6f;border-radius:12px;margin-bottom:12px;padding:6px 4px}
+  .gt tr:hover td{background:transparent}
+  .gt td{display:flex;justify-content:space-between;align-items:center;gap:10px;border:none;padding:5px 10px;text-align:right}
+  .gt td::before{content:attr(data-label);font-weight:600;color:#0f5f5f;text-align:left;flex:none}
+  .gt td.nm{font-size:1.05rem}
+  .gt td.act{justify-content:flex-end;padding-top:8px}
+  .gt td.act::before{content:none}
+  .gt td.act .btn-sm{padding:10px 18px;font-size:.82rem}
+  .modal{padding:8px}.modal .box{padding:20px 14px}
+  #fab{bottom:10px;right:10px}#fab button{width:42px;height:42px}
+}
+.help ol{margin-left:22px}.help li{margin-bottom:8px}
+footer{background:var(--brown);color:var(--cream2);text-align:center;padding:18px;font-size:.85rem;border-top:3px solid var(--gold)}
+@media(max-width:600px){body{font-size:16px}.panel{padding:16px}.ayat{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ================= GERBANG MASUK ================= -->
+<div id="gate">
+  <!-- Beranda -->
+  <section id="g-home" class="gstep show">
+    <div class="arab" style="color:var(--gold2);font-size:1.7rem;line-height:2">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <svg class="hsvg" viewBox="0 0 640 330" role="img" aria-label="Bangunan museum Islami">
+      <defs>
+        <radialGradient id="gl" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        <linearGradient id="wall" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9b97a"/><stop offset="1" stop-color="#a98445"/></linearGradient>
+        <linearGradient id="dm" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f1d58c"/><stop offset="1" stop-color="#b8903f"/></linearGradient>
+      </defs>
+      <ellipse class="glow" cx="320" cy="210" rx="300" ry="130" fill="url(#gl)"/>
+      <g fill="url(#wall)" stroke="#6b4a1e" stroke-width="2"><rect x="70" y="90" width="38" height="200"/><rect x="532" y="90" width="38" height="200"/></g>
+      <g fill="url(#dm)" stroke="#6b4a1e" stroke-width="2"><path d="M66 90h46l-23-40z"/><path d="M528 90h46l-23-40z"/><rect x="86" y="30" width="4" height="22" stroke="none"/><rect x="549" y="30" width="4" height="22" stroke="none"/></g>
+      <g fill="#3b2414"><path d="M80 130q9-18 18 0v26H80z"/><path d="M542 130q9-18 18 0v26h-18z"/></g>
+      <rect x="120" y="170" width="400" height="120" fill="url(#wall)" stroke="#6b4a1e" stroke-width="2"/>
+      <rect x="110" y="284" width="420" height="14" fill="#7a5232"/><rect x="95" y="296" width="450" height="14" fill="#5a3820"/>
+      <rect x="215" y="130" width="210" height="40" fill="url(#wall)" stroke="#6b4a1e" stroke-width="2"/>
+      <path d="M225 130q95-130 190 0z" fill="url(#dm)" stroke="#6b4a1e" stroke-width="2"/>
+      <rect x="318" y="22" width="4" height="30" fill="#c9a24b"/><circle cx="320" cy="20" r="6" fill="#e8c875"/>
+      <path d="M262 112q58-52 116 0" fill="none" stroke="#6b4a1e" stroke-opacity=".5" stroke-width="2"/>
+      <g fill="#3b2414"><path d="M280 290v-80q40-50 80 0v80z"/><path d="M150 290v-60q22-34 44 0v60z"/><path d="M446 290v-60q22-34 44 0v60z"/></g>
+      <path d="M290 290v-76q30-38 60 0v76z" fill="#ffd76a" class="glow"/>
+      <g fill="#c9a24b"><rect x="268" y="205" width="12" height="85"/><rect x="360" y="205" width="12" height="85"/><rect x="138" y="225" width="9" height="65"/><rect x="193" y="225" width="9" height="65"/><rect x="438" y="225" width="9" height="65"/><rect x="493" y="225" width="9" height="65"/></g>
+      <g fill="#e8c875"><circle cx="320" cy="176" r="9"/></g>
+      <g class="swing" style="transform-origin:320px 205px"><line x1="320" y1="205" x2="320" y2="222" stroke="#e8c875"/><path d="M308 222h24l-5 14h-14z" fill="#e8c875"/><circle cx="320" cy="238" r="5" fill="#fff4c0"/></g>
+    </svg>
+    <div class="kicker">MUSEUM ETOS KERJA · MEDIA PEMBELAJARAN INTERAKTIF</div>
+    <div style="margin-top:6px"><span class="gate-theme">📖 TEMA: AL-QUR'AN DAN HADIS</span><span class="gate-theme">⚒️ MATERI: ETOS KERJA</span></div>
+    <h1>Meraih Kesuksesan dengan Kompetisi dalam Kebaikan dan Etos Kerja</h1>
+    <div class="author">Oleh: <b>Nur Laili Lestari</b></div>
+    <button class="btn btn-gold" onclick="gstep('g-role')">MASUK UNTUK BELAJAR</button>
+  </section>
+
+  <!-- Pilih peran -->
+  <section id="g-role" class="gstep">
+    <div class="kicker">SELAMAT DATANG</div>
+    <h1 style="font-size:clamp(1.5rem,4vw,2.2rem)">Masuk Sebagai</h1>
+    <p style="color:var(--cream2)">Silakan pilih peran kamu terlebih dahulu.</p>
+    <div class="rolegrid">
+      <button class="rolecard" onclick="gstep('g-siswa')"><span class="em">👩‍🎓</span><h3>Siswa</h3><p>Belajar di museum, kerjakan evaluasi, dan pantau persentase belajarmu.</p></button>
+      <button class="rolecard" onclick="gstep('g-guru')"><span class="em">👨‍🏫</span><h3>Guru</h3><p>Pantau hasil belajar dan jawaban setiap siswa di panel guru.</p></button>
+    </div>
+    <button class="btn btn-line" onclick="gstep('g-home')">← Kembali</button>
+  </section>
+
+  <!-- Login siswa -->
+  <section id="g-siswa" class="gstep">
+    <div class="kicker">MASUK SISWA</div>
+    <form class="formbox" onsubmit="return loginSiswa(event)" autocomplete="off">
+      <h3>👩‍🎓 Data Siswa</h3>
+      <label for="inName">Nama lengkap</label>
+      <input id="inName" type="text" maxlength="60" placeholder="Contoh: Aisyah Putri" required>
+      <label for="inKelas">Kelas (boleh dikosongkan)</label>
+      <input id="inKelas" type="text" maxlength="15" placeholder="Contoh: XI-A">
+      <div class="hint">Gunakan nama yang sama setiap kali masuk agar belajarmu dilanjutkan dari terakhir.</div>
+      <div class="err" id="errSiswa"></div>
+      <div style="text-align:center;margin-top:6px"><button class="btn btn-gold" type="submit">MASUK</button></div>
+    </form>
+    <button class="btn btn-line" onclick="gstep('g-role')">← Kembali</button>
+  </section>
+
+  <!-- Login guru -->
+  <section id="g-guru" class="gstep">
+    <div class="kicker">MASUK GURU</div>
+    <form class="formbox" onsubmit="return loginGuru(event)" autocomplete="off">
+      <h3>👨‍🏫 Panel Guru</h3>
+      <label for="inKode">Kode guru</label>
+      <input id="inKode" type="password" placeholder="Masukkan kode guru" required>
+      <div class="err" id="errGuru"></div>
+      <div style="text-align:center;margin-top:6px"><button class="btn btn-gold" type="submit">MASUK</button></div>
+    </form>
+    <button class="btn btn-line" onclick="gstep('g-role')">← Kembali</button>
+  </section>
+</div>
+
+<!-- ================= APLIKASI (setelah masuk) ================= -->
+<div id="app" class="hidden">
+<header class="top">
+  <div class="top-in">
+    <button class="brand" onclick="home()">☪ MUSEUM ETOS KERJA</button>
+    <nav id="nav"></nav>
+    <div class="prog" id="progWrap"><span id="progTxt">0%</span><div class="bar"><i id="progBar"></i></div></div>
+    <span class="chip" id="userChip"></span>
+    <button class="out" onclick="logout()">Keluar</button>
+  </div>
+</header>
+
+<!-- ================= DASHBOARD SISWA ================= -->
+<section id="dash" class="page pattern-bg">
+  <div class="wrap">
+    <div class="title-block"><small style="font-family:Cinzel;letter-spacing:4px;color:var(--brown3)">DASHBOARD SISWA</small><h2>Ahlan wa Sahlan!</h2><div class="orn">✦ ✦ ✦</div></div>
+    <div id="dashBody"></div>
+  </div>
+</section>
+
+<!-- ================= PANEL GURU ================= -->
+<section id="guru" class="page" style="background:#e7f1ee">
+  <div class="wrap">
+    <div class="gtop"><small>PANEL GURU</small><h2>Pemantauan Hasil Belajar Siswa</h2><p>Lihat persentase belajar, nilai, dan seluruh jawaban setiap siswa mulai dari nama sampai refleksi.</p></div>
+    <div class="stats gstats" id="gStats"></div>
+    <div class="toolbar">
+      <input type="search" id="gSearch" placeholder="Cari nama atau kelas siswa..." aria-label="Cari siswa">
+      <button class="btn btn-teal btn-sm" id="gRefresh">⟳ Segarkan</button>
+      <button class="btn btn-teal btn-sm" id="gCsv">⬇ Ekspor CSV</button>
+      <button class="btn btn-teal btn-sm hidden" id="gSheet">📊 Buka Google Sheet</button>
+      <button class="btn btn-teal btn-sm" id="gCode">📋 Tempel Kode Hasil</button>
+      <button class="btn btn-teal btn-sm" id="gImport">⬆ Impor File</button>
+      <button class="btn btn-red btn-sm" id="gClear">Hapus Semua</button>
+      <input type="file" id="gFile" accept=".json,application/json" multiple class="hidden">
+    </div>
+    <div class="gtable-wrap">
+      <table class="gt">
+        <thead><tr><th>No</th><th>Nama Siswa</th><th>Kelas</th><th>Progres Belajar</th><th>Kuis</th><th>Benar/Salah</th><th>Kasus (PG)</th><th>Uraian</th><th>Nilai</th><th>Status</th><th>Terakhir Aktif</th><th>Aksi</th></tr></thead>
+        <tbody id="gBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="gNote"></p>
+  </div>
+</section>
+
+<!-- ================= PETUNJUK ================= -->
+<section id="petunjuk" class="page pattern-bg">
+  <div class="wrap">
+    <div class="title-block"><h2>Petunjuk Penggunaan</h2><div class="orn">✦ ✦ ✦</div></div>
+    <div class="panel help">
+      <h3>Selamat datang, Pengunjung!</h3>
+      <p>Museum ini memiliki lima ruang pembelajaran. Kamu boleh masuk ke ruang mana pun, tetapi urutan 01 sampai 05 paling disarankan agar pemahamanmu runtut.</p>
+      <ol>
+        <li>Masuk sebagai <b>Siswa</b> dengan mengisi nama (dan kelas). Guru masuk melalui pilihan <b>Guru</b>.</li>
+        <li>Buka <b>Dashboard</b> untuk melihat persentase belajarmu dari awal sampai selesai.</li>
+        <li>Pilih salah satu ruang pada Peta Museum, atau gunakan menu di bagian atas layar.</li>
+        <li>Baca materi dengan tenang. Klik kartu atau tombol <b>+</b> untuk membuka penjelasan lengkap.</li>
+        <li>Persentase belajar bertambah setiap kali kamu mengunjungi satu ruang dan menyelesaikan satu bagian evaluasi.</li>
+        <li>Di Ruang 05, kerjakan kuis, benar/salah, studi kasus, dan refleksi, lalu lihat hasil belajarmu.</li>
+      </ol>
+      <p style="margin-top:12px"><b>Tips:</b> Gunakan laptop atau HP. Tampilan menyesuaikan ukuran layar secara otomatis. Kemajuanmu tersimpan otomatis, jadi kamu bisa melanjutkan di lain waktu.</p>
+    </div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="home()">← Dashboard</button><button class="btn btn-gold" onclick="go('tujuan')">Lanjut: Tujuan Pembelajaran →</button></div>
+  </div>
+</section>
+
+<!-- ================= TUJUAN PEMBELAJARAN ================= -->
+<section id="tujuan" class="page pattern-bg">
+  <div class="wrap">
+    <div class="title-block"><small style="font-family:Cinzel;letter-spacing:4px;color:var(--brown3)">SEBELUM MEMASUKI MATERI</small><h2>Tujuan Pembelajaran</h2><div class="orn">✦ ✦ ✦</div></div>
+    <div class="panel">
+      <h3>Tema dan Materi</h3>
+      <p><b>Tema:</b> Al-Qur'an dan Hadis<br><b>Materi:</b> Etos Kerja<br><b>Judul:</b> Meraih Kesuksesan dengan Kompetisi dalam Kebaikan dan Etos Kerja</p>
+    </div>
+    <div class="panel">
+      <h3>Setelah mempelajari materi ini, kamu diharapkan mampu:</h3>
+      <ol class="tp">
+        <li><div>Menjelaskan makna kesuksesan dalam Islam (dunia dan akhirat) berdasarkan QS. Al-Qashash ayat 77, serta hubungan ikhtiar, doa, dan tawakal.<span class="rm">Ruang 01</span></div></li>
+        <li><div>Menganalisis QS. Al-Baqarah ayat 148 tentang <i>fastabiqul khairat</i> dan membedakan persaingan yang sehat dengan yang tidak sehat.<span class="rm">Ruang 02</span></div></li>
+        <li><div>Menjelaskan pengertian etos kerja Islami berdasarkan QS. At-Taubah ayat 105 beserta enam nilainya: disiplin, jujur, bertanggung jawab, kerja keras, amanah, dan istiqamah.<span class="rm">Ruang 03</span></div></li>
+        <li><div>Meneladani sikap kerja keras dan ketekunan tokoh ilmuwan Muslim: Ibnu Sina, Al-Khawarizmi, dan Ibnu Al-Haitsam.<span class="rm">Ruang 04</span></div></li>
+        <li><div>Menerapkan sikap berkompetisi dalam kebaikan dan etos kerja dalam kehidupan sehari-hari di sekolah, keluarga, dan masyarakat.<span class="rm">Ruang 05</span></div></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Pertanyaan pemantik</h3>
+      <ul>
+        <li>Apakah sukses hanya soal nilai dan harta? Seperti apa sukses menurut Islam?</li>
+        <li>Bagaimana caranya bersaing dengan teman tanpa saling menjatuhkan?</li>
+        <li>Mengapa bekerja dengan sungguh-sungguh termasuk ibadah?</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Bagaimana ketercapaiannya diukur?</h3>
+      <p>Setelah menjelajahi lima ruang museum, kamu akan mengerjakan evaluasi di Ruang 05: kuis 20 soal, benar/salah, 5 studi kasus (pilihan ganda dan uraian), dan refleksi diri. Persentase belajarmu bisa dipantau di Dashboard.</p>
+    </div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="go('petunjuk')">← Petunjuk</button><button class="btn btn-gold" onclick="acceptTP()">SAYA SIAP BELAJAR →</button></div>
+  </div>
+</section>
+
+<!-- ================= PETA ================= -->
+<section id="peta" class="page pattern-bg">
+  <div class="wrap">
+    <div class="title-block"><small style="font-family:Cinzel;letter-spacing:4px;color:var(--brown3)">DENAH MUSEUM</small><h2>Peta Museum</h2><div class="orn">✦ ✦ ✦</div><p>Pilih ruang yang ingin kamu masuki. Tanda hijau menunjukkan ruang yang sudah kamu kunjungi.</p></div>
+    <div class="map" id="mapGrid"></div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="home()">← Dashboard</button><button class="btn btn-gold" onclick="go('r1')">Masuk Ruang 01 →</button></div>
+  </div>
+</section>
+
+<!-- ================= RUANG 1 ================= -->
+<section id="r1" class="page pattern-bg">
+  <div class="room-hero">
+    <small>RUANG 01</small>
+    <h2>Gerbang Kesuksesan</h2>
+    <svg viewBox="0 0 520 170" aria-hidden="true">
+      <defs><radialGradient id="g1" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a800"/></radialGradient></defs>
+      <ellipse class="glow" cx="260" cy="110" rx="200" ry="80" fill="url(#g1)"/>
+      <g fill="#c9a24b"><rect x="110" y="40" width="44" height="125"/><rect x="366" y="40" width="44" height="125"/></g>
+      <g fill="#e8c875"><rect x="102" y="32" width="60" height="12"/><rect x="358" y="32" width="60" height="12"/></g>
+      <path d="M154 165V80q106-110 212 0v85z" fill="#2a190d" stroke="#e8c875" stroke-width="5"/>
+      <path d="M180 165V90q80-80 160 0v75z" fill="#ffd76a" class="glow"/>
+      <g stroke="#fff5cf" stroke-width="3" opacity=".8"><line x1="260" y1="165" x2="260" y2="60"/><line x1="260" y1="165" x2="210" y2="80"/><line x1="260" y1="165" x2="310" y2="80"/></g>
+      <path d="M86 165h348" stroke="#e8c875" stroke-width="6"/>
+      <circle cx="260" cy="22" r="10" fill="#e8c875"/>
+    </svg>
+    <p>Memahami Kesuksesan dalam Islam</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <h3>1. Apa itu kesuksesan menurut Islam?</h3>
+      <p>Dalam kehidupan sehari-hari, orang sering menganggap sukses itu berarti punya banyak uang, nilai tinggi, jabatan, atau terkenal. Islam melihat kesuksesan lebih luas. Dalam bahasa Arab, sukses disebut <i>falah</i> (فلاح), yang berarti beruntung, menang, dan bahagia. Kata ini sering kita dengar dalam azan: <i>hayya 'alal falah</i>, "marilah menuju kemenangan".</p>
+      <p>Jadi, seorang Muslim disebut sukses bukan hanya ketika mencapai tujuan di dunia, tetapi ketika caranya benar, niatnya lurus karena Allah, dan hasilnya membawa manfaat bagi dirinya dan orang lain. Prestasi yang diraih dengan menyontek, menipu, atau merugikan orang lain bukan kesuksesan yang diridai Allah.</p>
+    </div>
+
+    <div class="ayat">
+      <div class="ref">QS. AL-QASHASH AYAT 77</div>
+      <div class="arab">وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الْآخِرَةَ ۖ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَا ۖ وَأَحْسِن كَمَا أَحْسَنَ اللَّهُ إِلَيْكَ ۖ وَلَا تَبْغِ الْفَسَادَ فِي الْأَرْضِ ۖ إِنَّ اللَّهَ لَا يُحِبُّ الْمُفْسِدِينَ</div>
+      <div class="trans">"Dan carilah (pahala) negeri akhirat dengan apa yang telah dianugerahkan Allah kepadamu, tetapi janganlah kamu lupakan bagianmu di dunia dan berbuat baiklah (kepada orang lain) sebagaimana Allah berbuat baik kepadamu, dan janganlah kamu berbuat kerusakan di bumi. Sungguh, Allah tidak menyukai orang yang berbuat kerusakan."</div>
+      <div class="tafsir"><b>Penjelasan singkat:</b> Ayat ini mengajarkan keseimbangan. Kita diperintahkan mengejar kebahagiaan akhirat, tetapi tidak boleh melupakan kebutuhan dunia seperti belajar, bekerja, dan hidup layak. Semua yang kita miliki dipakai untuk berbuat baik dan tidak untuk merusak.</div>
+    </div>
+
+    <div class="panel">
+      <h3>2. Kesuksesan dunia dan akhirat</h3>
+      <div class="grid2" style="margin-top:8px">
+        <div class="cmp good"><h4>🌍 Sukses di dunia</h4><p>Ilmu yang bermanfaat, rezeki halal, keluarga yang harmonis, kesehatan, dan nama baik di tengah masyarakat.</p></div>
+        <div class="cmp good"><h4>🌙 Sukses di akhirat</h4><p>Amal yang diterima Allah, diampuni dosa, dan mendapat surga. Inilah tujuan akhir yang paling utama.</p></div>
+      </div>
+      <p style="margin-top:12px">Doa sapu jagat yang sering kita baca meminta keduanya sekaligus: <i>"Rabbana atina fid-dunya hasanah wa fil akhirati hasanah wa qina 'adzaban nar"</i> (QS. Al-Baqarah: 201). Artinya, dunia dan akhirat tidak perlu dipertentangkan. Dunia adalah ladang, akhirat adalah panennya.</p>
+    </div>
+
+    <div class="panel">
+      <h3>3. Usaha, doa, dan tawakal</h3>
+      <p>Tiga hal ini adalah satu rangkaian. Tidak boleh ada yang ditinggalkan:</p>
+      <div class="flow"><span class="step">Niat</span><span class="ar">→</span><span class="step">Ikhtiar (usaha)</span><span class="ar">→</span><span class="step">Doa</span><span class="ar">→</span><span class="step">Tawakal</span></div>
+      <ul>
+        <li><b>Ikhtiar</b> adalah berusaha sungguh-sungguh dengan cara yang halal, misalnya belajar teratur sebelum ujian.</li>
+        <li><b>Doa</b> adalah memohon pertolongan Allah agar usaha kita dimudahkan dan diberkahi.</li>
+        <li><b>Tawakal</b> adalah menyerahkan hasil kepada Allah setelah berusaha dan berdoa. Tawakal bukan bermalas-malasan menunggu nasib.</li>
+      </ul>
+      <p>Allah berfirman dalam QS. Ali 'Imran ayat 159: <i>"Apabila engkau telah membulatkan tekad, maka bertawakallah kepada Allah."</i> Perhatikan urutannya: tekad dan usaha dahulu, baru tawakal.</p>
+      <div class="ayat" style="margin:14px 0 0;padding:14px 18px"><div class="arab" style="font-size:1.6rem;line-height:2.1;color:var(--gold2)">فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>4. Tujuan seorang Muslim meraih keberhasilan</h3>
+      <ul>
+        <li><b>Mencari rida Allah.</b> Semua usaha dimulai dengan niat ibadah.</li>
+        <li><b>Memberi manfaat.</b> Rasulullah ﷺ bersabda bahwa manusia terbaik adalah yang paling bermanfaat bagi orang lain.</li>
+        <li><b>Menjadi pribadi yang mandiri</b> sehingga bisa menolong keluarga dan masyarakat.</li>
+        <li><b>Bersyukur ketika berhasil dan bersabar ketika belum berhasil.</b> Kegagalan adalah bagian dari proses belajar.</li>
+      </ul>
+      <p><b>Contoh sehari-hari:</b> Dina belajar keras untuk lomba sains. Ia berdoa sebelum belajar, tidak menyontek, dan ikhlas menerima hasilnya. Meski hanya juara dua, ia tetap bersyukur dan membagikan catatannya kepada teman. Itulah wajah kesuksesan menurut Islam.</p>
+    </div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="go('peta')">← Kembali ke Peta</button><button class="btn btn-gold" onclick="go('r2')">Lanjut ke Ruang Berikutnya →</button></div>
+  </div>
+</section>
+
+<!-- ================= RUANG 2 ================= -->
+<section id="r2" class="page pattern-bg">
+  <div class="room-hero">
+    <small>RUANG 02</small>
+    <h2>Arena Kompetisi Kebaikan</h2>
+    <svg viewBox="0 0 520 170" aria-hidden="true">
+      <ellipse class="glow" cx="260" cy="120" rx="220" ry="60" fill="#ffe9a844"/>
+      <g fill="#c9a24b" stroke="#6b4a1e"><rect x="40" y="70" width="440" height="90"/><path d="M40 70h440l-20-24H60z" fill="#e8c875"/></g>
+      <g fill="#2a190d"><path d="M70 160v-45q15-24 30 0v45z"/><path d="M130 160v-45q15-24 30 0v45z"/><path d="M360 160v-45q15-24 30 0v45z"/><path d="M420 160v-45q15-24 30 0v45z"/></g>
+      <g fill="#fff3cf"><circle cx="210" cy="92" r="11"/><circle cx="260" cy="82" r="11"/><circle cx="310" cy="92" r="11"/></g>
+      <g stroke="#fff3cf" stroke-width="9" stroke-linecap="round" fill="none"><path d="M210 106v36M260 96v46M310 106v36"/><path d="M210 118l50-8M310 118l-50-8"/></g>
+      <path d="M260 52l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffd76a" class="glow"/>
+      <rect x="0" y="160" width="520" height="10" fill="#7a5232"/>
+    </svg>
+    <p>Fastabiqul Khairat (Berlomba-lomba dalam Kebaikan)</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <h3>1. Pengertian fastabiqul khairat</h3>
+      <p><i>Fastabiqul khairat</i> (فَاسْتَبِقُوا الْخَيْرَاتِ) berasal dari kata <i>istabaqa</i> yang berarti berlomba atau saling mendahului, dan <i>khairat</i> yang berarti kebaikan. Jadi artinya adalah berlomba-lomba dalam melakukan berbagai kebaikan.</p>
+      <p>Kompetisi di sini tidak bertujuan menjatuhkan lawan. Yang dilombakan adalah siapa yang paling banyak memberi manfaat, paling jujur, paling rajin, dan paling peduli. Dalam perlombaan ini, semua orang bisa menang sekaligus karena kebaikan yang kita lakukan juga menular kepada orang lain.</p>
+    </div>
+
+    <div class="ayat">
+      <div class="ref">QS. AL-BAQARAH AYAT 148</div>
+      <div class="arab">وَلِكُلٍّ وِجْهَةٌ هُوَ مُوَلِّيهَا ۖ فَاسْتَبِقُوا الْخَيْرَاتِ ۚ أَيْنَ مَا تَكُونُوا يَأْتِ بِكُمُ اللَّهُ جَمِيعًا ۚ إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ</div>
+      <div class="trans">"Dan bagi setiap umat ada kiblatnya yang dia menghadap kepadanya. Maka berlomba-lombalah dalam kebaikan. Di mana saja kamu berada, pasti Allah akan mengumpulkan kamu semuanya (pada hari Kiamat). Sungguh, Allah Mahakuasa atas segala sesuatu."</div>
+      <div class="tafsir"><b>Makna dan kandungan:</b>
+        <ul style="margin:6px 0 0 20px">
+          <li>Setiap umat punya arah dan cara ibadah masing-masing, maka jangan sibuk berdebat. Fokuslah pada kebaikan.</li>
+          <li>Kebaikan harus diperlombakan dan disegerakan, jangan ditunda.</li>
+          <li>Di mana pun kita berada, Allah mengetahui dan akan mengumpulkan semua manusia untuk dimintai pertanggungjawaban. Karena itu, perlombaan ini dilakukan dengan penuh kesadaran.</li>
+          <li>Allah Mahakuasa, sehingga tidak ada kebaikan kecil yang luput dari-Nya.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>2. Persaingan sehat dan tidak sehat</h3>
+      <div class="grid2">
+        <div class="cmp good"><h4>✅ Persaingan sehat</h4><ul style="margin-left:18px"><li>Meraih prestasi dengan jujur</li><li>Menghargai dan mengucapkan selamat kepada pemenang</li><li>Saling berbagi ilmu dan membantu</li><li>Menjadikan teman berprestasi sebagai motivasi</li><li>Menerima hasil dengan lapang dada</li></ul></div>
+        <div class="cmp bad"><h4>❌ Persaingan tidak sehat</h4><ul style="margin-left:18px"><li>Menyontek atau berbuat curang</li><li>Iri, dengki, dan menjelekkan pesaing</li><li>Menyembunyikan ilmu agar teman tidak lebih pintar</li><li>Menghalalkan segala cara demi menang</li><li>Sombong ketika menang, putus asa ketika kalah</li></ul></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>3. Contoh berlomba dalam kebaikan</h3>
+      <div class="grid2" style="margin-top:6px">
+        <div><b>🏫 Di sekolah</b><p>Berlomba meraih prestasi dengan jujur, misalnya belajar kelompok dan mengajari teman yang belum paham pelajaran.</p></div>
+        <div><b>🏠 Di keluarga</b><p>Berlomba membantu orang tua, seperti membereskan rumah sebelum diminta dan menjaga adik.</p></div>
+        <div><b>🤝 Di masyarakat</b><p>Aktif dalam kerja bakti, kegiatan sosial, penggalangan dana untuk korban bencana, dan kegiatan remaja masjid.</p></div>
+        <div><b>📣 Mengajak orang lain</b><p>Mengajak teman salat berjamaah, membaca Al-Qur'an, dan menabung untuk berinfak.</p></div>
+      </div>
+      <p style="margin-top:10px"><b>Cerita pendek:</b> Rafi dan Bima bersaing menjadi juara kelas. Menjelang ujian, Bima sakit dan tertinggal materi. Rafi justru meminjamkan catatannya dan menjelaskan bab yang sulit. Hasilnya, keduanya masuk lima besar. Rafi tidak rugi, bahkan pemahamannya semakin kuat karena mengajar. Inilah persaingan yang sehat.</p>
+    </div>
+
+    <div class="panel">
+      <h3>🎬 Video Pembelajaran: Fastabiqul Khairat</h3>
+      <p>Tontonlah video berikut sampai selesai, lalu catat poin-poin penting tentang berlomba-lomba dalam kebaikan.</p>
+      <div class="video" data-video="v2"></div>
+    </div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="go('r1')">← Ruang Sebelumnya</button><button class="btn btn-dark" onclick="go('peta')">Peta</button><button class="btn btn-gold" onclick="go('r3')">Lanjut ke Ruang Berikutnya →</button></div>
+  </div>
+</section>
+
+<!-- ================= RUANG 3 ================= -->
+<section id="r3" class="page pattern-bg">
+  <div class="room-hero">
+    <small>RUANG 03</small>
+    <h2>Galeri Etos Kerja</h2>
+    <svg viewBox="0 0 520 170" aria-hidden="true">
+      <defs><linearGradient id="sun" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a800"/></linearGradient></defs>
+      <polygon class="glow" points="330,0 430,0 330,170 190,170" fill="url(#sun)"/>
+      <g fill="#7a5232" stroke="#e8c875"><rect x="20" y="20" width="110" height="145"/><rect x="390" y="20" width="110" height="145"/></g>
+      <g stroke="#e8c875"><line x1="20" y1="60" x2="130" y2="60"/><line x1="20" y1="100" x2="130" y2="100"/><line x1="20" y1="140" x2="130" y2="140"/><line x1="390" y1="60" x2="500" y2="60"/><line x1="390" y1="100" x2="500" y2="100"/><line x1="390" y1="140" x2="500" y2="140"/></g>
+      <g><rect x="30" y="30" width="10" height="28" fill="#e8c875"/><rect x="44" y="34" width="10" height="24" fill="#a63d2f"/><rect x="58" y="28" width="10" height="30" fill="#2f7a4d"/><rect x="72" y="32" width="10" height="26" fill="#e8c875"/><rect x="86" y="30" width="10" height="28" fill="#fff3cf"/>
+      <rect x="30" y="110" width="10" height="28" fill="#fff3cf"/><rect x="44" y="114" width="10" height="24" fill="#e8c875"/><rect x="58" y="108" width="10" height="30" fill="#a63d2f"/><rect x="400" y="70" width="10" height="28" fill="#2f7a4d"/><rect x="414" y="74" width="10" height="24" fill="#e8c875"/><rect x="428" y="68" width="10" height="30" fill="#fff3cf"/><rect x="442" y="72" width="10" height="26" fill="#a63d2f"/></g>
+      <rect x="170" y="118" width="190" height="14" fill="#c9a24b"/><rect x="185" y="132" width="10" height="33" fill="#c9a24b"/><rect x="335" y="132" width="10" height="33" fill="#c9a24b"/>
+      <path d="M215 118l50-12 50 12z" fill="#fff3cf"/><path d="M265 106v12" stroke="#6b4a1e"/>
+      <rect x="230" y="96" width="6" height="22" fill="#e8c875"/><circle cx="233" cy="92" r="6" fill="#ffd76a" class="glow"/>
+    </svg>
+    <p>Memahami Etos Kerja dalam Islam</p>
+  </div>
+  <div class="wrap">
+    <div class="panel">
+      <h3>1. Pengertian etos kerja</h3>
+      <p>Etos kerja adalah cara pandang, semangat, dan kebiasaan seseorang dalam bekerja atau mengerjakan tugasnya. Etos kerja Islami berarti bekerja dengan sungguh-sungguh, jujur, dan penuh tanggung jawab karena menyadari bahwa pekerjaan yang baik adalah bagian dari ibadah.</p>
+      <p>Bagi pelajar, "pekerjaan" itu adalah belajar, mengerjakan tugas, menjaga kebersihan kelas, dan mengikuti kegiatan organisasi.</p>
+    </div>
+    <div class="panel">
+      <h3>2. Pentingnya bekerja keras dan bersungguh-sungguh</h3>
+      <ul>
+        <li><b>Bekerja adalah ibadah</b> bila diniatkan karena Allah dan dilakukan dengan cara yang halal.</li>
+        <li><b>Menjaga kehormatan diri.</b> Orang yang bekerja tidak mudah bergantung kepada orang lain.</li>
+        <li><b>Membangun masyarakat.</b> Peradaban maju karena banyak orang yang bekerja keras dan jujur.</li>
+        <li><b>Rasulullah ﷺ mencintai kerja yang itqan</b>, yaitu dikerjakan dengan baik dan tuntas, bukan asal selesai.</li>
+      </ul>
+    </div>
+
+    <div class="ayat">
+      <div class="ref">QS. AT-TAUBAH AYAT 105</div>
+      <div class="arab">وَقُلِ اعْمَلُوا فَسَيَرَى اللَّهُ عَمَلَكُمْ وَرَسُولُهُ وَالْمُؤْمِنُونَ ۖ وَسَتُرَدُّونَ إِلَىٰ عَالِمِ الْغَيْبِ وَالشَّهَادَةِ فَيُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ</div>
+      <div class="trans">"Dan katakanlah (Muhammad), 'Bekerjalah kamu, maka Allah dan Rasul-Nya serta orang-orang mukmin akan melihat pekerjaanmu, dan kamu akan dikembalikan kepada (Allah) Yang Mengetahui yang gaib dan yang nyata, lalu Dia beritakan kepada kamu apa yang telah kamu kerjakan.'"</div>
+      <div class="tafsir"><b>Penjelasan:</b> Ayat ini memerintahkan kita untuk bekerja. Pekerjaan kita diawasi oleh Allah, Rasul-Nya, dan orang-orang beriman, sehingga kita terdorong untuk bekerja jujur dan sebaik mungkin, bahkan saat tidak ada yang melihat. Pada akhirnya, kita akan dikembalikan kepada Allah dan diberi tahu seluruh amal kita. Maka kualitas kerja bukan hanya urusan nilai atau gaji, tetapi juga pertanggungjawaban di hadapan Allah.</div>
+    </div>
+
+    <div class="title-block" style="margin-top:34px"><h2 style="font-size:1.5rem">Enam Nilai Etos Kerja Islami</h2><div class="orn">✦ ✦ ✦</div><p>Klik tiap kartu untuk membuka penjelasan dan contohnya.</p></div>
+    <div class="values" id="values"></div>
+
+    <div class="panel" style="margin-top:28px">
+      <h3>🎬 Video Pendek: Penerapan Etos Kerja</h3>
+      <p>Tontonlah video yang menggambarkan penerapan etos kerja, lalu pikirkan nilai etos kerja apa saja yang kamu lihat di dalamnya.</p>
+      <div class="video" data-video="v3"></div>
+    </div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="go('r2')">← Ruang Sebelumnya</button><button class="btn btn-dark" onclick="go('peta')">Peta</button><button class="btn btn-gold" onclick="go('r4')">Lanjut ke Ruang Berikutnya →</button></div>
+  </div>
+</section>
+
+<!-- ================= RUANG 4 ================= -->
+<section id="r4" class="page pattern-bg">
+  <div class="room-hero">
+    <small>RUANG 04</small>
+    <h2>Galeri Tokoh Inspiratif</h2>
+    <svg viewBox="0 0 520 170" aria-hidden="true">
+      <ellipse class="glow" cx="260" cy="90" rx="230" ry="70" fill="#ffe9a833"/>
+      <g stroke="#e8c875" stroke-width="4" fill="#5a3820"><rect x="40" y="25" width="100" height="120"/><rect x="210" y="25" width="100" height="120"/><rect x="380" y="25" width="100" height="120"/></g>
+      <g fill="#e8c875"><circle cx="90" cy="70" r="20"/><path d="M60 140q30-45 60 0z"/><circle cx="260" cy="70" r="20"/><path d="M230 140q30-45 60 0z"/><circle cx="430" cy="70" r="20"/><path d="M400 140q30-45 60 0z"/></g>
+      <g fill="#2a190d"><path d="M70 62q20-24 40 0v4h-40z"/><path d="M240 62q20-24 40 0v4h-40z"/><path d="M410 62q20-24 40 0v4h-40z"/></g>
+      <rect x="0" y="152" width="520" height="18" fill="#7a5232"/>
+    </svg>
+    <p>Meneladani Tokoh yang Memiliki Etos Kerja Tinggi</p>
+  </div>
+  <div class="wrap">
+    <p style="text-align:center;margin-bottom:8px">Para ilmuwan Muslim pada masa keemasan Islam menunjukkan bahwa etos kerja, ketekunan, dan rasa ingin tahu mampu mengubah dunia. <b>Klik kartu</b> untuk membuka profil lengkap.</p>
+    <p style="text-align:center;margin-bottom:20px;font-size:.88rem;font-style:italic;color:var(--brown3)">Gambar tokoh berupa ilustrasi kartun animasi. Wajah asli para tokoh tidak diketahui secara pasti.</p>
+    <div class="tokoh-grid" id="tokohGrid"></div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="go('r3')">← Ruang Sebelumnya</button><button class="btn btn-dark" onclick="go('peta')">Peta</button><button class="btn btn-gold" onclick="go('r5')">Lanjut ke Ruang Berikutnya →</button></div>
+  </div>
+</section>
+
+<!-- ================= RUANG 5 ================= -->
+<section id="r5" class="page pattern-bg">
+  <div class="room-hero">
+    <small>RUANG 05</small>
+    <h2>Ruang Tantangan dan Evaluasi</h2>
+    <svg viewBox="0 0 520 150" aria-hidden="true">
+      <ellipse class="glow" cx="260" cy="80" rx="200" ry="60" fill="#ffe9a844"/>
+      <rect x="120" y="85" width="280" height="14" fill="#c9a24b"/><rect x="140" y="99" width="12" height="46" fill="#c9a24b"/><rect x="368" y="99" width="12" height="46" fill="#c9a24b"/>
+      <path d="M200 85l60-16 60 16z" fill="#fff3cf"/><path d="M260 69v16" stroke="#6b4a1e"/>
+      <rect x="330" y="62" width="16" height="23" fill="#a63d2f"/><rect x="348" y="66" width="14" height="19" fill="#2f7a4d"/>
+      <path d="M50 150V60q26-40 52 0v90z" fill="#2a190d" stroke="#e8c875" stroke-width="3"/><path d="M418 150V60q26-40 52 0v90z" fill="#2a190d" stroke="#e8c875" stroke-width="3"/>
+      <g class="swing" style="transform-origin:260px 0"><line x1="260" y1="0" x2="260" y2="24" stroke="#e8c875"/><path d="M244 24h32l-6 18h-20z" fill="#e8c875"/><circle cx="260" cy="45" r="6" fill="#fff4c0"/></g>
+    </svg>
+    <p>Uji Pemahaman dan Refleksi</p>
+  </div>
+  <div class="wrap">
+    <div id="previewNote" class="panel hidden" style="border-left-color:#1f6f6f;margin-top:0">Mode pratinjau guru: jawaban di ruang ini tidak disimpan ke data siswa.</div>
+    <div class="tabs" id="evalTabs">
+      <button data-t="A" class="active">A. Kuis</button>
+      <button data-t="B">B. Benar/Salah</button>
+      <button data-t="C">C. Studi Kasus</button>
+      <button data-t="D">D. Refleksi</button>
+    </div>
+
+    <div id="tabA" class="etab show"><div class="qbox" id="quizBox"></div></div>
+    <div id="tabB" class="etab"><div class="panel" style="margin-top:0"><h3>Benar atau Salah?</h3><p>Pilih Benar atau Salah untuk tiap pernyataan.</p></div><div id="tfBox"></div><div id="tfScore"></div></div>
+    <div id="tabC" class="etab"><div class="panel" style="margin-top:0"><h3>Studi Kasus</h3><p>Ada 5 kasus. Kasus 1–3 berbentuk pilihan ganda: pilih tindakan yang paling tepat. Kasus 4–5 berbentuk uraian: tuliskan jawabanmu dengan bahasa sendiri, lalu bandingkan dengan pedoman jawaban.</p></div><div id="caseBox"></div><div id="caseScore"></div></div>
+    <div id="tabD" class="etab"><div class="panel refl" style="margin-top:0">
+      <h3>Refleksi Diri</h3><p>Jawablah dengan jujur. Jawaban ini akan dibaca oleh gurumu.</p>
+      <label for="rf1">1. Apakah saya sudah menerapkan sikap disiplin?</label><textarea id="rf1" placeholder="Tuliskan jawabanmu..."></textarea>
+      <label for="rf2">2. Bagaimana cara saya berlomba dalam kebaikan?</label><textarea id="rf2" placeholder="Tuliskan jawabanmu..."></textarea>
+      <label for="rf3">3. Apa yang perlu saya perbaiki untuk memiliki etos kerja yang lebih baik?</label><textarea id="rf3" placeholder="Tuliskan jawabanmu..."></textarea>
+      <button class="btn btn-dark" id="saveRef">Simpan Refleksi</button> <span id="refMsg" class="pill hidden">Tersimpan ✓</span>
+    </div></div>
+
+    <div style="text-align:center;margin-top:30px">
+      <p id="doneInfo" style="margin-bottom:8px"></p>
+      <button class="btn btn-gold" id="btnResult" disabled>LIHAT HASIL BELAJAR</button>
+    </div>
+    <div id="resultBox"></div>
+    <div class="nav-room"><button class="btn btn-dark" onclick="go('r4')">← Ruang Sebelumnya</button><button class="btn btn-dark" onclick="go('peta')">Peta Museum</button><button class="btn btn-gold" onclick="home()">Dashboard</button></div>
+  </div>
+</section>
+
+<footer>© Museum Etos Kerja · Tema Al-Qur'an dan Hadis · "Meraih Kesuksesan dengan Kompetisi dalam Kebaikan dan Etos Kerja" · Oleh Nur Laili Lestari</footer>
+</div>
+
+<div id="fab">
+  <button id="btnMusic" onclick="Snd.toggleMusic()" title="Musik latar (hidup/mati)" aria-label="Musik latar">🎵</button>
+  <button id="btnSfx" onclick="Snd.toggleSfx()" title="Efek suara (hidup/mati)" aria-label="Efek suara">🔔</button>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBox"></div></div>
+
+<script>
+/* ================= DATA ================= */
+const ROOMS=[
+ {id:'r1',no:'01',t:'Gerbang Kesuksesan',d:'Memahami makna kesuksesan dunia dan akhirat, serta hubungan usaha, doa, dan tawakal.',
+  svg:'<svg viewBox="0 0 300 150"><ellipse cx="150" cy="100" rx="120" ry="45" fill="#ffe9a844"/><rect x="60" y="40" width="30" height="110" fill="#c9a24b"/><rect x="210" y="40" width="30" height="110" fill="#c9a24b"/><path d="M90 150V70q60-80 120 0v80z" fill="#1d1008" stroke="#e8c875" stroke-width="4"/><path d="M105 150V80q45-55 90 0v70z" fill="#ffd76a"/></svg>'},
+ {id:'r2',no:'02',t:'Arena Kompetisi Kebaikan',d:'Fastabiqul khairat: berlomba-lomba dalam kebaikan di sekolah, keluarga, dan masyarakat.',
+  svg:'<svg viewBox="0 0 300 150"><rect x="30" y="50" width="240" height="100" fill="#c9a24b"/><path d="M30 50h240l-14-20H44z" fill="#e8c875"/><g fill="#fff3cf"><circle cx="110" cy="80" r="10"/><circle cx="150" cy="72" r="10"/><circle cx="190" cy="80" r="10"/></g><g stroke="#fff3cf" stroke-width="8" stroke-linecap="round"><path d="M110 92v38M150 84v46M190 92v38M110 104l40-6M190 104l-40-6"/></g></svg>'},
+ {id:'r3',no:'03',t:'Galeri Etos Kerja',d:'Perpustakaan klasik yang menjelaskan enam nilai etos kerja Islami.',
+  svg:'<svg viewBox="0 0 300 150"><polygon points="190,0 250,0 190,150 110,150" fill="#ffe9a844"/><rect x="15" y="15" width="80" height="135" fill="#7a5232" stroke="#e8c875"/><g stroke="#e8c875"><line x1="15" y1="55" x2="95" y2="55"/><line x1="15" y1="95" x2="95" y2="95"/></g><g fill="#e8c875"><rect x="22" y="25" width="8" height="26"/><rect x="34" y="28" width="8" height="23" fill="#a63d2f"/><rect x="46" y="24" width="8" height="27" fill="#2f7a4d"/><rect x="22" y="66" width="8" height="26" fill="#fff3cf"/><rect x="34" y="68" width="8" height="24"/></g><rect x="130" y="100" width="150" height="10" fill="#c9a24b"/><rect x="140" y="110" width="8" height="38" fill="#c9a24b"/><rect x="262" y="110" width="8" height="38" fill="#c9a24b"/><path d="M165 100l35-10 35 10z" fill="#fff3cf"/></svg>'},
+ {id:'r4',no:'04',t:'Galeri Tokoh Inspiratif',d:'Meneladani Ibnu Sina, Al-Khawarizmi, dan Ibnu Al-Haitsam.',
+  svg:'<svg viewBox="0 0 300 150"><g stroke="#e8c875" stroke-width="3" fill="#5a3820"><rect x="20" y="20" width="70" height="100"/><rect x="115" y="20" width="70" height="100"/><rect x="210" y="20" width="70" height="100"/></g><g fill="#e8c875"><circle cx="55" cy="58" r="14"/><path d="M33 115q22-34 44 0z"/><circle cx="150" cy="58" r="14"/><path d="M128 115q22-34 44 0z"/><circle cx="245" cy="58" r="14"/><path d="M223 115q22-34 44 0z"/></g><rect y="128" width="300" height="22" fill="#7a5232"/></svg>'},
+ {id:'r5',no:'05',t:'Ruang Evaluasi',d:'Kuis, benar/salah, studi kasus, dan refleksi untuk menguji pemahamanmu.',
+  svg:'<svg viewBox="0 0 300 150"><ellipse cx="150" cy="90" rx="120" ry="40" fill="#ffe9a844"/><rect x="60" y="85" width="180" height="12" fill="#c9a24b"/><rect x="75" y="97" width="10" height="50" fill="#c9a24b"/><rect x="215" y="97" width="10" height="50" fill="#c9a24b"/><path d="M110 85l40-14 40 14z" fill="#fff3cf"/><rect x="200" y="62" width="14" height="23" fill="#a63d2f"/><rect x="216" y="66" width="12" height="19" fill="#2f7a4d"/><path d="M135 0v22" stroke="#e8c875"/><path d="M120 22h30l-6 16h-18z" fill="#e8c875"/></svg>'}
+];
+
+const VALUES=[
+ {t:'Disiplin',d:'Disiplin adalah ketaatan pada aturan dan ketepatan waktu dalam melakukan sesuatu. Islam sangat menekankan disiplin, contohnya salat lima waktu yang punya waktu tertentu, puasa Ramadan, dan zakat. Allah bahkan bersumpah dengan waktu, "Demi masa" (QS. Al-\'Ashr), untuk mengingatkan bahwa waktu sangat berharga.',
+  e:'Datang ke sekolah sebelum bel, mengumpulkan tugas tepat waktu, membuat jadwal belajar, dan salat di awal waktu.'},
+ {t:'Jujur',d:'Jujur adalah kesesuaian antara ucapan, perbuatan, dan kenyataan. Rasulullah ﷺ dijuluki Al-Amin dan As-Shiddiq karena kejujurannya. Orang yang jujur dipercaya orang lain, dan kepercayaan adalah modal terbesar dalam bekerja.',
+  e:'Mengerjakan ujian tanpa menyontek, mengaku bila salah, dan mengembalikan uang kembalian yang kelebihan.'},
+ {t:'Bertanggung Jawab',d:'Bertanggung jawab berarti berani menanggung akibat dari pilihan dan tugas yang diemban. Rasulullah ﷺ bersabda bahwa setiap orang adalah pemimpin dan akan dimintai pertanggungjawaban atas yang dipimpinnya.',
+  e:'Menyelesaikan bagian tugas kelompok, merapikan kembali alat yang dipinjam, dan menepati janji piket kelas.'},
+ {t:'Kerja Keras',d:'Kerja keras adalah mengerahkan tenaga, pikiran, dan waktu secara maksimal untuk mencapai tujuan dengan cara halal. Ingat, kerja keras harus disertai kerja cerdas dan doa. Allah berfirman bahwa manusia hanya memperoleh apa yang diusahakannya (QS. An-Najm: 39).',
+  e:'Berlatih soal berulang-ulang, tetap belajar saat sulit, dan membantu orang tua berjualan sambil tetap menjaga prestasi.'},
+ {t:'Amanah',d:'Amanah adalah dapat dipercaya dalam menjalankan titipan, tugas, atau jabatan. Orang yang amanah tidak menyalahgunakan kepercayaan. Allah memerintahkan agar amanah disampaikan kepada yang berhak (QS. An-Nisa: 58).',
+  e:'Menjaga uang kas kelas, menyimpan rahasia teman, dan memakai fasilitas sekolah dengan baik.'},
+ {t:'Istiqamah',d:'Istiqamah adalah konsisten dan teguh dalam kebaikan meski banyak rintangan. Rasulullah ﷺ mengajarkan bahwa amal yang paling dicintai Allah adalah yang terus-menerus walaupun sedikit.',
+  e:'Membaca Al-Qur\'an setiap hari walau hanya beberapa ayat, rutin belajar, dan tidak berhenti berlatih setelah gagal.'}
+];
+
+const TOKOH=[
+ {n:'Ibnu Sina',lat:'Avicenna',yr:'± 980 – 1037 M',asal:'Lahir di Afsyana dekat Bukhara (kini Uzbekistan)',
+  bio:'Ibnu Sina adalah ilmuwan, dokter, dan filsuf besar. Sejak kecil ia sangat cerdas dan sudah hafal Al-Qur\'an pada usia muda. Ia belajar kedokteran, filsafat, matematika, dan fisika. Konon, ia sudah menjadi dokter yang dipercaya penguasa ketika masih remaja.',
+  kon:['Menulis <i>Al-Qanun fi ath-Thibb</i> (Kanon Kedokteran) yang menjadi rujukan di dunia Islam dan Eropa selama berabad-abad.','Menulis <i>Asy-Syifa\'</i>, ensiklopedia filsafat dan ilmu pengetahuan.','Menjelaskan bahwa penyakit dapat menular dan pentingnya pemeriksaan serta pola hidup sehat.'],
+  tek:'Ia membaca dan mencatat tanpa lelah, bahkan menulis karya-karyanya di sela kesibukan sebagai dokter dan pejabat. Saat menemui kesulitan memahami suatu buku, ia mengulang membacanya berkali-kali dan berdoa meminta petunjuk.',
+  nil:['Tekun','Haus ilmu','Disiplin','Rendah hati']},
+ {n:'Al-Khawarizmi',lat:'Algoritmi',yr:'± 780 – 850 M',asal:'Berasal dari Khwarazm (Asia Tengah), berkarya di Baghdad',
+  bio:'Muhammad bin Musa Al-Khawarizmi bekerja di Baitul Hikmah (Rumah Kebijaksanaan) di Baghdad pada masa Khalifah Al-Ma\'mun. Ia adalah ahli matematika, astronomi, dan geografi yang menyusun ilmu secara sistematis agar mudah dipakai masyarakat.',
+  kon:['Menulis <i>Al-Kitab al-Mukhtashar fi Hisab al-Jabr wal-Muqabalah</i>. Kata <i>al-jabr</i> inilah asal kata "aljabar".','Memperkenalkan sistem angka dan perhitungan desimal yang membantu perkembangan matematika.','Namanya menjadi asal kata "algoritma", yang kini menjadi dasar ilmu komputer.'],
+  tek:'Ia menyelesaikan masalah nyata, seperti pembagian warisan dan perdagangan, dengan metode yang rapi. Ia bekerja sistematis dan teliti, menyusun langkah demi langkah sehingga ilmunya bermanfaat bagi banyak orang.',
+  nil:['Teliti','Sistematis','Bermanfaat','Amanah pada ilmu']},
+ {n:'Ibnu Al-Haitsam',lat:'Alhazen',yr:'± 965 – 1040 M',asal:'Lahir di Basrah (Irak), berkarya di Kairo (Mesir)',
+  bio:'Al-Hasan bin Al-Haitsam adalah ilmuwan yang dikenal sebagai perintis ilmu optik. Ia terkenal dengan kebiasaannya membuktikan teori melalui percobaan, bukan hanya mengandalkan dugaan. Sebagian besar karyanya ditulis ketika ia dalam masa penuh keterbatasan.',
+  kon:['Menulis <i>Kitab al-Manazir</i> (Buku Optik) yang menjelaskan bahwa kita melihat karena cahaya dipantulkan benda ke mata.','Meneliti cara kerja mata, pemantulan, pembiasan cahaya, dan prinsip kamera gelap.','Menekankan eksperimen dan pembuktian, sehingga dianggap berjasa bagi lahirnya metode ilmiah modern.'],
+  tek:'Ia gigih mengulang percobaan dan tidak cepat puas dengan satu hasil. Ia berani mengoreksi pendapat ilmuwan sebelumnya berdasarkan bukti, dengan tetap mencari kebenaran secara jujur.',
+  nil:['Gigih','Jujur pada bukti','Rasa ingin tahu','Konsisten']}
+];
+
+const QUIZ=[
+ {q:'Menurut ajaran Islam, kesuksesan yang sejati adalah ...',o:['Memiliki harta paling banyak','Memperoleh kebahagiaan dunia dan akhirat dengan cara yang diridai Allah','Terkenal di media sosial','Menang dalam setiap perlombaan'],a:1,e:'Islam memandang sukses (falah) sebagai keberuntungan di dunia dan akhirat, dan cara meraihnya harus halal dan diridai Allah (QS. Al-Qashash: 77).'},
+ {q:'Arti dari "fastabiqul khairat" adalah ...',o:['Berlomba-lomba dalam kebaikan','Bersaing untuk mengalahkan lawan','Bekerja sendiri tanpa bantuan','Menghindari persaingan'],a:0,e:'Fastabiqul khairat berarti berlomba-lomba dalam kebaikan, sesuai QS. Al-Baqarah ayat 148.'},
+ {q:'Perintah berlomba dalam kebaikan terdapat dalam ...',o:['QS. Al-Ikhlas ayat 1','QS. Al-Fatihah ayat 5','QS. Al-Baqarah ayat 148','QS. Al-\'Ashr ayat 1'],a:2,e:'QS. Al-Baqarah ayat 148 berbunyi "fastabiqul khairat" (maka berlomba-lombalah dalam kebaikan).'},
+ {q:'Urutan sikap yang benar dalam meraih keberhasilan adalah ...',o:['Tawakal, lalu berusaha','Berdoa saja tanpa berusaha','Berusaha sungguh-sungguh, berdoa, lalu bertawakal','Berusaha lalu menyalahkan takdir bila gagal'],a:2,e:'Tawakal dilakukan setelah ikhtiar dan doa, sebagaimana QS. Ali \'Imran ayat 159.'},
+ {q:'Berikut ini yang termasuk persaingan sehat adalah ...',o:['Menyontek agar mendapat nilai tinggi','Mengajari teman yang kesulitan sambil tetap berprestasi','Menjelekkan teman yang juara','Menyembunyikan catatan pelajaran'],a:1,e:'Persaingan sehat dilakukan dengan jujur, saling membantu, dan menghargai orang lain.'},
+ {q:'QS. At-Taubah ayat 105 berisi perintah untuk ...',o:['Bekerja karena Allah, Rasul, dan orang mukmin melihat pekerjaan kita','Berhenti bekerja saat lelah','Menunda pekerjaan','Bekerja hanya untuk dilihat orang'],a:0,e:'Ayat tersebut memerintahkan kita bekerja ("i\'malu") dan mengingatkan bahwa pekerjaan kita diawasi dan akan dipertanggungjawabkan.'},
+ {q:'Sikap amanah dalam bekerja berarti ...',o:['Bekerja secepat mungkin','Dapat dipercaya dan menjaga tugas atau titipan dengan baik','Bekerja hanya bila diawasi','Mengambil keuntungan dari jabatan'],a:1,e:'Amanah adalah dapat dipercaya dalam menjalankan tugas, titipan, atau jabatan.'},
+ {q:'Rajin membaca Al-Qur\'an setiap hari walaupun sedikit merupakan contoh sikap ...',o:['Boros','Istiqamah','Tergesa-gesa','Sombong'],a:1,e:'Istiqamah adalah konsisten dalam kebaikan, dan amal yang rutin lebih dicintai Allah walau sedikit.'},
+ {q:'Ilmuwan Muslim yang dikenal sebagai perintis ilmu optik melalui Kitab al-Manazir adalah ...',o:['Al-Khawarizmi','Ibnu Sina','Ibnu Al-Haitsam','Al-Ghazali'],a:2,e:'Ibnu Al-Haitsam (Alhazen) menulis Kitab al-Manazir dan mengembangkan eksperimen dalam ilmu optik.'},
+ {q:'Istilah "aljabar" berasal dari karya ilmuwan Muslim bernama ...',o:['Al-Khawarizmi','Ibnu Rusyd','Al-Biruni','Ibnu Khaldun'],a:0,e:'Kata aljabar berasal dari "al-jabr" dalam judul buku Al-Khawarizmi, ahli matematika dari Baitul Hikmah.'},
+ {q:'Dalam azan terdapat seruan "hayya \'alal falah". Kata "falah" berarti ...',o:['Kewajiban','Kekayaan','Kemenangan dan keberuntungan','Persatuan'],a:2,e:'Falah berarti kemenangan atau keberuntungan, yaitu kesuksesan di dunia dan akhirat.'},
+ {q:'Doa "Rabbana atina fid-dunya hasanah wa fil akhirati hasanah" (QS. Al-Baqarah: 201) berisi permohonan ...',o:['Kebaikan di dunia dan kebaikan di akhirat','Harta yang berlimpah','Umur yang panjang','Terhindar dari semua ujian'],a:0,e:'Doa sapu jagat memohon kebaikan di dunia dan di akhirat sekaligus.'},
+ {q:'Sikap yang termasuk persaingan tidak sehat adalah ...',o:['Mengucapkan selamat kepada pemenang','Berbagi ilmu dengan teman','Iri dan menjelekkan pesaing','Menerima hasil dengan lapang dada'],a:2,e:'Iri dan menjelekkan pesaing termasuk persaingan tidak sehat. Persaingan yang sehat menghargai orang lain.'},
+ {q:'Allah bersumpah "Demi masa" (QS. Al-\'Ashr) untuk mengingatkan pentingnya ...',o:['Kekayaan','Memanfaatkan waktu dengan baik (disiplin)','Kekuatan fisik','Banyaknya teman'],a:1,e:'Sumpah "Demi masa" mengingatkan bahwa waktu sangat berharga dan harus dimanfaatkan dengan disiplin.'},
+ {q:'Pekerjaan yang dilakukan secara itqan artinya dikerjakan ...',o:['Secepat-cepatnya','Asal selesai','Dengan baik, teliti, dan tuntas','Hanya bila diawasi'],a:2,e:'Itqan berarti mengerjakan sesuatu dengan baik, teliti, dan tuntas, tidak asal selesai.'},
+ {q:'Kitab Al-Qanun fi ath-Thibb (Kanon Kedokteran) adalah karya ...',o:['Ibnu Sina','Al-Khawarizmi','Ibnu Al-Haitsam','Al-Biruni'],a:0,e:'Al-Qanun fi ath-Thibb adalah karya Ibnu Sina yang menjadi rujukan kedokteran selama berabad-abad.'},
+ {q:'Kata "algoritma" berasal dari nama ...',o:['Ibnu Sina','Ibnu Al-Haitsam','Al-Farabi','Al-Khawarizmi'],a:3,e:'Kata algoritma berasal dari nama Al-Khawarizmi (Algoritmi dalam bahasa Latin).'},
+ {q:'Ibnu Al-Haitsam dianggap berjasa bagi lahirnya metode ilmiah karena ia menekankan ...',o:['Dugaan tanpa bukti','Percobaan dan pembuktian','Menyalin pendapat sebelumnya','Menghafal teori saja'],a:1,e:'Ibnu Al-Haitsam menekankan percobaan dan pembuktian, sehingga berjasa bagi lahirnya metode ilmiah.'},
+ {q:'Pesan utama QS. Al-Qashash ayat 77 adalah ...',o:['Fokus pada akhirat dan meninggalkan urusan dunia','Fokus pada dunia saja','Mencari akhirat tanpa melupakan bagian dunia, serta tidak berbuat kerusakan','Menghindari semua pekerjaan'],a:2,e:'QS. Al-Qashash ayat 77 mengajarkan keseimbangan: cari akhirat, jangan lupa bagian dunia, berbuat baik, dan jangan berbuat kerusakan.'},
+ {q:'Rasulullah ﷺ dijuluki Al-Amin karena ...',o:['Kekayaannya','Kejujuran dan dapat dipercaya','Keberaniannya di medan perang','Kepandaiannya berdagang'],a:1,e:'Rasulullah ﷺ dijuluki Al-Amin (yang dapat dipercaya) karena kejujurannya.'}
+];
+
+const TF=[
+ {s:'Fastabiqul khairat berarti mengalahkan lawan dengan cara apa pun agar menjadi yang terbaik.',a:false,e:'Salah. Yang dilombakan adalah kebaikan, dengan cara yang jujur, bukan menghalalkan segala cara.'},
+ {s:'Tawakal dilakukan setelah seseorang berusaha dan berdoa.',a:true,e:'Benar. Tawakal bukan pasrah tanpa usaha, tetapi menyerahkan hasil kepada Allah setelah ikhtiar.'},
+ {s:'Etos kerja Islami hanya bertujuan mencari keuntungan dunia.',a:false,e:'Salah. Bekerja dalam Islam bernilai ibadah dan bertujuan meraih rida Allah serta bermanfaat bagi orang lain.'},
+ {s:'Kejujuran adalah salah satu nilai penting dalam etos kerja Islami.',a:true,e:'Benar. Kejujuran membuat seseorang dipercaya, dan kepercayaan adalah modal utama dalam bekerja.'},
+ {s:'Membantu teman yang kesulitan belajar termasuk contoh berlomba dalam kebaikan.',a:true,e:'Benar. Saling membantu adalah wujud nyata fastabiqul khairat di lingkungan sekolah.'}
+];
+
+const CASES=[
+ {s:'Ujian akan dimulai besok. Andi belum menguasai satu bab. Temannya, Raka, menawarkan untuk saling bertukar jawaban saat ujian supaya nilai mereka sama-sama tinggi.',
+  o:['Menerima tawaran Raka karena sama-sama untung','Menolak dengan baik, lalu mengajak Raka belajar bersama malam ini','Diam saja dan melihat situasinya besok'],a:1,
+  e:'Tepat. Andi menjaga kejujuran (nilai etos kerja) sekaligus mengajak temannya pada kebaikan. Bertukar jawaban termasuk curang dan merusak kepercayaan.'},
+ {s:'Sinta ditunjuk menjadi bendahara kelas. Suatu hari ia kehabisan uang jajan dan teringat bahwa uang kas kelas ada padanya. Tidak ada yang mengecek uang kas itu.',
+  o:['Meminjam sedikit uang kas lalu mengganti diam-diam','Tidak menyentuh uang kas, dan meminta bantuan orang tua atau teman bila perlu','Memakai uang kas karena merasa tidak ada yang tahu'],a:1,
+  e:'Tepat. Uang kas adalah amanah. Seorang Muslim sadar bahwa Allah selalu melihat (QS. At-Taubah: 105), meskipun tidak ada manusia yang mengawasi.'},
+ {s:'Kelas Dani kalah tipis dari kelas lain pada lomba cerdas cermat. Beberapa temannya langsung menuduh juri curang tanpa bukti dan ingin mengejek kelas pemenang.',
+  o:['Ikut menuduh juri dan mengejek kelas pemenang','Mengundurkan diri dari semua lomba berikutnya','Mengucapkan selamat kepada pemenang, menerima hasil, lalu belajar lebih giat untuk lomba berikutnya'],a:2,
+  e:'Tepat. Persaingan yang sehat berarti menerima hasil dengan lapang dada, menghargai pemenang, dan terus memperbaiki diri (fastabiqul khairat).'},
+ {type:'uraian',s:'Lina sudah rajin belajar selama dua minggu, tetapi nilai ulangan matematikanya masih rendah. Ia mulai putus asa dan berkata, "Percuma aku belajar, memang nasibku begini."',
+  q:'Menurut konsep ikhtiar, doa, dan tawakal, apa yang sebaiknya dilakukan Lina? Jelaskan dengan bahasa sendiri.',
+  k:['Terus berikhtiar dan mengevaluasi cara belajar, misalnya bertanya kepada guru atau teman dan memperbaiki jadwal belajar.','Memperbanyak doa dan memohon pertolongan Allah.','Bertawakal, yaitu menyerahkan hasil kepada Allah setelah berusaha, bukan menyerah atau menyalahkan nasib.','Bersabar dan istiqamah, karena kegagalan adalah bagian dari proses belajar.']},
+ {type:'uraian',s:'Di Ruang 4 kamu telah mengenal tiga tokoh inspiratif: Ibnu Sina, Al-Khawarizmi, dan Ibnu Al-Haitsam.',
+  q:'Pilih satu tokoh. Sebutkan sikap etos kerja yang dapat kamu teladani darinya, lalu jelaskan contoh penerapannya dalam kegiatan belajarmu di sekolah.',
+  k:['Menyebut satu tokoh beserta keteladanannya dengan benar (mis. Ibnu Sina: tekun dan haus ilmu; Al-Khawarizmi: teliti dan sistematis; Ibnu Al-Haitsam: gigih dan jujur pada bukti).','Mengaitkannya dengan nilai etos kerja Islami (disiplin, jujur, bertanggung jawab, kerja keras, amanah, istiqamah).','Memberi contoh nyata dan realistis di sekolah, misalnya membuat jadwal belajar, mengulang soal yang salah, atau tidak menyontek.']}
+];
+const CASE_MC=CASES.reduce((n,c)=>n+(c.type==='uraian'?0:1),0), CASE_UR=CASES.length-CASE_MC;
+const isUr=i=>!!CASES[i]&&CASES[i].type==='uraian';
+const REFQ=['Apakah saya sudah menerapkan sikap disiplin?','Bagaimana cara saya berlomba dalam kebaikan?','Apa yang perlu saya perbaiki untuk memiliki etos kerja yang lebih baik?'];
+
+/* ================= KONFIGURASI & UTIL ================= */
+const KODE_GURU='guru123';   // ubah kode guru di sini
+const CLOUD_URL='https://script.google.com/macros/s/AKfycbzDPlX4n48MECv0A9OBygEzJurWSNd4PrT7WdNPZ2KmztusOQcs_WXHJwcDHtBbChVx-g/exec';          // opsional: alamat Google Apps Script (lihat google-apps-script.gs) agar guru bisa melihat hasil semua siswa dari HP mana pun
+const DB_KEY='mek_students_v2', SES_KEY='mek_session_v2';
+const VIDEOS={v2:'oMatdLg2YRo',v3:'HpgOO46OZ-Q'};
+const TOTAL_UNITS=9;         // 5 ruang + 4 bagian evaluasi
+const L=i=>String.fromCharCode(65+i);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let STORE_OK=true;
+try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){STORE_OK=false}
+function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function safeDel(k){try{localStorage.removeItem(k)}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtDate(ts){if(!ts)return '-';try{return new Date(ts).toLocaleString('id-ID',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return '-'}}
+
+let role=null, me=null;
+
+/* ===== Data siswa ===== */
+function clamp(x,max){x=+x;return Number.isInteger(x)&&x>=0&&x<max?x:0}
+function cleanMap(m,n,bool,maxOpt){const o={};if(m&&typeof m==='object')for(const k in m){const i=+k;if(Number.isInteger(i)&&i>=0&&i<n)o[i]=bool?!!m[k]:clamp(m[k],maxOpt)}return o}
+function sanitizeRec(r){
+  if(!r||typeof r!=='object'||!r.id||!r.name)return null;
+  const ref=(r.ref&&typeof r.ref==='object')?{rf1:String(r.ref.rf1||'').slice(0,1500),rf2:String(r.ref.rf2||'').slice(0,1500),rf3:String(r.ref.rf3||'').slice(0,1500)}:null;
+  return {id:String(r.id).slice(0,120),name:String(r.name).slice(0,80),kelas:String(r.kelas||'').slice(0,20),
+    created:+r.created||Date.now(),updated:+r.updated||Date.now(),
+    visited:(Array.isArray(r.visited)?r.visited:[]).filter((x,i,a)=>/^r[1-5]$/.test(x)&&a.indexOf(x)===i),
+    quiz:(Array.isArray(r.quiz)?r.quiz:[]).slice(0,QUIZ.length).map(x=>clamp(x,4)),
+    attempts:+r.attempts||0,tf:cleanMap(r.tf,TF.length,true),cs:cleanCs(r.cs),ct:cleanCt(r.ct),tp:!!r.tp,ref:ref,finishedAt:+r.finishedAt||null};
+}
+function cleanCs(m){const o=cleanMap(m,CASES.length,false,3);for(const k in o)if(isUr(+k))delete o[k];return o}
+function cleanCt(m){const o={};if(m&&typeof m==='object')for(const k in m){const i=+k;if(Number.isInteger(i)&&isUr(i)){const s=String(m[k]||'').slice(0,2500);if(s.trim())o[i]=s}}return o}
+function loadDB(){let raw={};try{raw=JSON.parse(safeGet(DB_KEY)||'{}')}catch(e){}const db={};for(const k in raw){const r=sanitizeRec(raw[k]);if(r)db[r.id]=r}return db}
+function saveDB(db){safeSet(DB_KEY,JSON.stringify(db))}
+const mkId=(n,k)=>(n.toLowerCase().replace(/\s+/g,' ').trim()+'|'+(k||'').toLowerCase().trim());
+function newRec(name,kelas){return {id:mkId(name,kelas),name,kelas,created:Date.now(),updated:Date.now(),visited:[],quiz:[],attempts:0,tf:{},cs:{},ct:{},tp:false,ref:null,finishedAt:null}}
+function calc(r){
+  const qDone=r.quiz.length>=QUIZ.length,tDone=Object.keys(r.tf).length>=TF.length,cDone=Object.keys(r.cs).length>=CASE_MC&&Object.keys(r.ct||{}).length>=CASE_UR,rDone=!!r.ref;
+  const units=r.visited.length+[qDone,tDone,cDone,rDone].filter(Boolean).length;
+  const q=r.quiz.reduce((s,v,i)=>s+(v===QUIZ[i].a?1:0),0);
+  const t=Object.entries(r.tf).filter(([i,v])=>v===TF[i].a).length;
+  const c=Object.entries(r.cs).filter(([i,v])=>v===CASES[i].a).length;
+  const tot=QUIZ.length+TF.length+CASE_MC;
+  return {ur:Object.keys(r.ct||{}).length,qDone,tDone,cDone,rDone,units,pct:Math.round(units/TOTAL_UNITS*100),q,t,c,got:q+t+c,tot,nilai:Math.round((q+t+c)/tot*100)};
+}
+function persist(){
+  if(!me)return;
+  const c=calc(me);
+  if(c.units>=TOTAL_UNITS&&!me.finishedAt)me.finishedAt=Date.now();
+  if(c.units<TOTAL_UNITS)me.finishedAt=null;
+  if(role!=='siswa')return;
+  me.updated=Date.now();
+  const db=loadDB();db[me.id]=me;saveDB(db);
+  cloudPush(me);
+}
+let cloudT=null;
+function cloudPush(rec){
+  if(!CLOUD_URL)return;
+  clearTimeout(cloudT);
+  cloudT=setTimeout(()=>{try{
+    const c=calc(rec),sm={pct:c.pct,visited:rec.visited.length,q:c.q,t:c.t,c:c.c,ur:c.ur,nilai:c.nilai,status:c.pct>=100?'Selesai':c.units>0?'Sedang belajar':'Belum mulai'};
+    fetch(CLOUD_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},rec,{_sum:sm}))}).catch(()=>{});
+  }catch(e){}},1200);
+}
+let sheetUrl=null;
+async function openSheet(){
+  const w=window.open('','_blank');
+  try{
+    if(!sheetUrl){const r=await fetch(CLOUD_URL+(CLOUD_URL.includes('?')?'&':'?')+'action=info&t='+Date.now());sheetUrl=(await r.json()).url}
+    if(!/^https:\/\/docs\.google\.com\//.test(sheetUrl||''))throw 0;
+    if(w)w.location.href=sheetUrl;else location.href=sheetUrl;
+  }catch(e){if(w)w.close();alert('Alamat Google Sheet belum bisa diambil. Periksa CLOUD_URL dan deployment Apps Script (gunakan kode terbaru).')}
+}
+async function cloudPull(){
+  const res=await fetch(CLOUD_URL+(CLOUD_URL.includes('?')?'&':'?')+'action=list&t='+Date.now());
+  const arr=await res.json();
+  return mergeRecs(Array.isArray(arr)?arr:[]);
+}
+function mergeRecs(arr){
+  let added=0,upd=0,bad=0;const db=loadDB();
+  for(const x of arr){const r=sanitizeRec(x);if(!r){bad++;continue}const old=db[r.id];if(!old){db[r.id]=r;added++}else if(r.updated>old.updated){db[r.id]=r;upd++}}
+  saveDB(db);return {added,upd,bad};
+}
+/* Kode hasil: cara aman mengirim hasil siswa ke HP guru lewat WhatsApp/pesan */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
+const unb64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function encRec(rec){
+  const bytes=new TextEncoder().encode(JSON.stringify(rec));
+  if(window.CompressionStream){
+    try{const cs=new CompressionStream('gzip'),w=cs.writable.getWriter();w.write(bytes);w.close();return 'MEK2:'+b64(new Uint8Array(await new Response(cs.readable).arrayBuffer()))}catch(e){}
+  }
+  return 'MEK1:'+b64(bytes);
+}
+async function decRec(code){
+  const m=String(code).trim().match(/^MEK([12]):([A-Za-z0-9+\/=]+)$/);if(!m)throw new Error('format');
+  let u=unb64(m[2]);
+  if(m[1]==='2'){const ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(u);w.close();u=new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+  return JSON.parse(new TextDecoder().decode(u));
+}
+
+/* ================= GERBANG ================= */
+function gstep(id){$$('.gstep').forEach(s=>s.classList.remove('show'));$('#'+id).classList.add('show');window.scrollTo(0,0)}
+function loginSiswa(e){
+  e.preventDefault();
+  const name=$('#inName').value.trim().replace(/\s+/g,' '),kelas=$('#inKelas').value.trim();
+  if(name.length<3){$('#errSiswa').textContent='Nama lengkap minimal 3 huruf.';return false}
+  $('#errSiswa').textContent='';
+  const db=loadDB(),id=mkId(name,kelas);
+  me=db[id]||newRec(name,kelas);role='siswa';
+  safeSet(SES_KEY,JSON.stringify({role:'siswa',id:me.id,name:me.name,kelas:me.kelas}));
+  persist();enter();
+  if(!STORE_OK)alert('Penyimpanan peramban dinonaktifkan, sehingga kemajuanmu tidak akan tersimpan dan tidak terlihat oleh guru. Aktifkan penyimpanan situs atau gunakan peramban lain.');
+  return false;
+}
+function loginGuru(e){
+  e.preventDefault();
+  if($('#inKode').value.trim()!==KODE_GURU){$('#errGuru').textContent='Kode guru salah. Coba lagi.';return false}
+  $('#errGuru').textContent='';
+  role='guru';me=newRec('Guru','');
+  safeSet(SES_KEY,JSON.stringify({role:'guru'}));
+  enter();return false;
+}
+function logout(){
+  safeDel(SES_KEY);role=null;me=null;closeModal();
+  $('#app').classList.add('hidden');$('#gate').classList.remove('hidden');
+  document.body.classList.remove('guru');
+  ['inName','inKelas','inKode'].forEach(id=>$('#'+id).value='');
+  $$('.page').forEach(p=>p.classList.remove('show'));
+  gstep('g-home');
+}
+function enter(){
+  $('#gate').classList.add('hidden');$('#app').classList.remove('hidden');
+  document.body.classList.toggle('guru',role==='guru');
+  $('#userChip').textContent=role==='guru'?'👨‍🏫 Guru':'👩‍🎓 '+me.name;
+  $('#progWrap').classList.toggle('hidden',role!=='siswa');
+  $('#previewNote').classList.toggle('hidden',role!=='guru');
+  buildNav();initEval();home();Snd.autostart();
+}
+function home(){go(role==='guru'?'guru':'dash')}
+
+/* ================= NAVIGASI ================= */
+function buildNav(){
+  const items=role==='guru'
+    ?[['guru','Panel Guru'],['tujuan','Tujuan'],['peta','Pratinjau Materi'],['r1','Ruang 01'],['r2','Ruang 02'],['r3','Ruang 03'],['r4','Ruang 04'],['r5','Ruang 05']]
+    :[['dash','Dashboard'],['petunjuk','Petunjuk'],['tujuan','Tujuan'],['peta','Peta Museum'],['r1','Ruang 01'],['r2','Ruang 02'],['r3','Ruang 03'],['r4','Ruang 04'],['r5','Ruang 05']];
+  $('#nav').innerHTML=items.map(([id,l])=>`<button data-id="${id}" onclick="go('${id}')">${l}</button>`).join('');
+}
+let pendingRoom=null;
+function acceptTP(){
+  const t=pendingRoom||'peta';pendingRoom=null;
+  if(role==='siswa'){me.tp=true;persist()}
+  go(t);
+}
+function go(id){
+  if(!role)return;
+  if(role==='guru'&&id==='dash')id='guru';
+  if(role==='siswa'&&id==='guru')id='dash';
+  if(role==='siswa'&&!me.tp&&/^r[1-5]$/.test(id)){pendingRoom=id;id='tujuan'}else if(id!=='tujuan')pendingRoom=null;
+  $$('.page').forEach(p=>p.classList.remove('show'));
+  $('#'+id).classList.add('show');
+  if(/^r[1-5]$/.test(id)&&!me.visited.includes(id)){me.visited.push(id);persist()}
+  if(id==='guru'){renderGuru();if(CLOUD_URL)cloudPull().then(()=>{if(document.querySelector('#guru.show'))renderGuru()}).catch(()=>{})}
+  setTimeout(applyReveal,30);Snd.sfx('step');
+  updateUI(id);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateUI(cur){
+  if(!me)return;
+  cur=cur||(document.querySelector('.page.show')||{}).id;
+  $$('#nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.id===cur);
+    b.classList.toggle('done',/^r[1-5]$/.test(b.dataset.id)&&me.visited.includes(b.dataset.id));
+  });
+  const c=calc(me);
+  $('#progTxt').textContent=c.pct+'%';
+  $('#progBar').style.width=c.pct+'%';
+  buildMap();
+  if(cur==='dash'||document.querySelector('#dash.show'))renderDash();
+}
+function buildMap(){
+  $('#mapGrid').innerHTML=ROOMS.map(r=>`
+   <button class="room-card" onclick="go('${r.id}')">
+     <div class="ill">${r.svg}</div>
+     <div class="tx"><small>RUANG ${r.no}</small>${me.visited.includes(r.id)?'<span class="badge">Dikunjungi ✓</span>':''}
+     <h3>${r.t}</h3><p>${r.d}</p></div></button>`).join('');
+}
+function goEval(t){go('r5');tabTo(t)}
+
+/* ================= DASHBOARD SISWA ================= */
+function nextStep(){
+  const c=calc(me),room=ROOMS.find(r=>!me.visited.includes(r.id));
+  if(room)return {t:'Ruang '+room.no+': '+room.t,f:()=>go(room.id)};
+  const ev=[['A',c.qDone,'Kuis'],['B',c.tDone,'Benar/Salah'],['C',c.cDone,'Studi Kasus'],['D',c.rDone,'Refleksi']].find(x=>!x[1]);
+  if(ev)return {t:'Evaluasi: '+ev[2],f:()=>goEval(ev[0])};
+  return null;
+}
+function renderDash(){
+  if(!me||role!=='siswa'){return}
+  const c=calc(me),nx=nextStep(),C=402.1;
+  const status=c.pct===0?'Belum mulai belajar':c.pct<100?'Sedang belajar':'Selesai! Barakallahu fiik 🎉';
+  const items=[
+    ...ROOMS.map(r=>({ok:me.visited.includes(r.id),txt:`Ruang ${r.no}: ${r.t}`,go:r.id})),
+    {ok:c.qDone,txt:`Evaluasi A: Kuis (${me.quiz.length}/${QUIZ.length} soal)`,ev:'A'},
+    {ok:c.tDone,txt:`Evaluasi B: Benar/Salah (${Object.keys(me.tf).length}/${TF.length})`,ev:'B'},
+    {ok:c.cDone,txt:`Evaluasi C: Studi Kasus (${Object.keys(me.cs).length+Object.keys(me.ct).length}/${CASES.length})`,ev:'C'},
+    {ok:c.rDone,txt:'Evaluasi D: Refleksi diri',ev:'D'}
+  ];
+  $('#dashBody').innerHTML=`
+   <div class="dash-top">
+     <div class="ring"><svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="64" fill="none" stroke="#00000055" stroke-width="12"/><circle cx="75" cy="75" r="64" fill="none" stroke="#e8c875" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="ringc" style="transition:stroke-dashoffset 1.2s ease"/></svg><div class="pc">${c.pct}%</div></div>
+     <div><h3>${esc(me.name)}${me.kelas?' · '+esc(me.kelas):''}</h3>
+       <p style="margin:4px 0 8px">Persentase belajarmu: <b>${c.pct}%</b> (${c.units} dari ${TOTAL_UNITS} langkah). <span class="pill">${status}</span></p>
+       <button class="btn btn-gold" id="btnNext" style="margin-left:0">${nx?(c.pct===0?'MULAI BELAJAR':'LANJUTKAN: '+esc(nx.t)):'LIHAT HASIL BELAJAR'}</button>
+     </div>
+   </div>
+   <div class="stats">
+     <div class="stat"><b>${me.visited.length}/5</b><span>Ruang dikunjungi</span></div>
+     <div class="stat"><b>${c.q}/${QUIZ.length}</b><span>Skor kuis</span></div>
+     <div class="stat"><b>${c.t}/${TF.length}</b><span>Benar/Salah</span></div>
+     <div class="stat"><b>${c.c}/${CASE_MC}</b><span>Studi kasus</span></div>
+     <div class="stat"><b>${c.nilai}</b><span>Nilai sementara</span></div>
+   </div>
+   <div class="panel"><h3>Langkah belajarmu</h3><p>Klik salah satu langkah untuk membukanya. Langkah bertanda ✓ sudah selesai.</p>
+     <div class="chk">${items.map(it=>`<button class="ci ${it.ok?'ok':''}" ${it.ev?`data-ev="${it.ev}"`:`data-go="${it.go}"`}><span class="ic">${it.ok?'✓':'○'}</span>${it.txt}</button>`).join('')}</div>
+   </div>
+   <div class="nav-room"><button class="btn btn-dark" onclick="go('petunjuk')">Petunjuk</button><button class="btn btn-dark" onclick="go('peta')">Peta Museum</button><button class="btn btn-line" style="color:var(--brown2);border-color:var(--brown2)" id="btnDl">⬇ Unduh Hasil Belajar</button><button class="btn btn-gold" id="btnCode">📤 Kirim ke Guru</button></div>
+   <p class="note">${CLOUD_URL?'Hasil belajarmu otomatis terkirim ke guru saat kamu mengerjakan.':'Tekan <b>Kirim ke Guru</b> untuk membuat kode hasil yang bisa dikirim lewat WhatsApp, atau <b>Unduh</b> untuk membuat file (.json).'}</p>`;
+  $('#btnNext').onclick=()=>{nx?nx.f():goEval('D')};
+  const rc=$('#ringc'),pc=$('.ring .pc');
+  setTimeout(()=>{rc.style.strokeDashoffset=(C*(1-c.pct/100)).toFixed(1)},60);
+  let t0=null;const cnt=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/1000);pc.textContent=Math.round(c.pct*p)+'%';if(p<1)requestAnimationFrame(cnt)};
+  requestAnimationFrame(cnt);
+  $$('#dashBody .ci').forEach(b=>b.onclick=()=>{b.dataset.ev?goEval(b.dataset.ev):go(b.dataset.go)});
+  $('#btnCode').onclick=showShare;
+  $('#btnDl').onclick=()=>{
+    const nm=me.name.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'')||'siswa';
+    download(new Blob([JSON.stringify(me,null,1)],{type:'application/json'}),'hasil-belajar-'+nm+'.json');
+  };
+}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+
+/* ================= PANEL GURU ================= */
+function statusTag(c){return c.pct>=100?'<span class="st s2">Selesai</span>':c.units>0?'<span class="st s1">Sedang belajar</span>':'<span class="st s0">Belum mulai</span>'}
+function renderGuru(){
+  const all=Object.values(loadDB()).map(r=>({r,c:calc(r)}));
+  const n=all.length,avgP=n?Math.round(all.reduce((s,x)=>s+x.c.pct,0)/n):0,done=all.filter(x=>x.c.pct>=100).length,avgN=n?Math.round(all.reduce((s,x)=>s+x.c.nilai,0)/n):0;
+  $('#gStats').innerHTML=`<div class="stat"><b>${n}</b><span>Jumlah siswa</span></div><div class="stat"><b>${avgP}%</b><span>Rata-rata progres</span></div><div class="stat"><b>${done}</b><span>Selesai 100%</span></div><div class="stat"><b>${avgN}</b><span>Rata-rata nilai</span></div>`;
+  const kw=($('#gSearch').value||'').toLowerCase().trim();
+  const list=all.filter(x=>!kw||(x.r.name+' '+x.r.kelas).toLowerCase().includes(kw)).sort((a,b)=>a.r.name.localeCompare(b.r.name,'id'));
+  $('#gBody').innerHTML=list.length?list.map(({r,c},i)=>`<tr>
+    <td data-label="No">${i+1}</td><td data-label="Nama" class="nm"><b>${esc(r.name)}</b></td><td data-label="Kelas">${esc(r.kelas)||'-'}</td>
+    <td data-label="Progres belajar"><span><span class="mini"><i style="width:${c.pct}%"></i></span><b>${c.pct}%</b></span></td>
+    <td data-label="Kuis">${c.q}/${QUIZ.length}</td><td data-label="Benar/Salah">${c.t}/${TF.length}</td><td data-label="Kasus (PG)">${c.c}/${CASE_MC}</td><td data-label="Uraian">${c.ur}/${CASE_UR}</td><td data-label="Nilai"><b>${c.nilai}</b></td>
+    <td data-label="Status">${statusTag(c)}</td><td data-label="Terakhir aktif">${fmtDate(r.updated)}</td>
+    <td data-label="Aksi" class="act"><span><button class="btn btn-teal btn-sm" data-act="detail" data-id="${esc(r.id)}">Detail</button><button class="btn btn-red btn-sm" data-act="del" data-id="${esc(r.id)}">Hapus</button></span></td></tr>`).join('')
+    :`<tr><td colspan="12" data-label="" style="text-align:center;justify-content:center;padding:26px">${n?'Tidak ada siswa yang cocok dengan pencarian.':'Belum ada data siswa. '+(CLOUD_URL?'Tekan Segarkan untuk memuat data dari server.':'Minta siswa menekan Kirim ke Guru di dashboard, lalu tempel kodenya lewat Tempel Kode Hasil.')}</td></tr>`;
+  $('#gNote').innerHTML=CLOUD_URL
+    ?'<b>Mode online aktif:</b> hasil siswa dari semua perangkat dikumpulkan otomatis. Tekan <b>Segarkan</b> untuk memuat data terbaru. Tombol Hapus hanya menghapus di perangkat ini.'
+    :'<b>Catatan:</b> Data siswa tersimpan di peramban (browser) perangkat ini. Agar hasil siswa dari HP lain muncul di sini, minta siswa menekan <b>Kirim ke Guru</b> di dashboard, lalu tempel kodenya lewat <b>Tempel Kode Hasil</b>. File .json dari tombol Unduh bisa dimasukkan lewat <b>Impor Data Siswa</b>.';
+}
+function openDetail(id){
+  const r=loadDB()[id];if(!r)return;const c=calc(r);
+  const quiz=QUIZ.map((q,i)=>{
+    const sel=r.quiz[i];
+    if(sel===undefined)return `<div class="ai na"><b>${i+1}.</b> ${q.q}<br><i>Belum dijawab</i></div>`;
+    const ok=sel===q.a;
+    return `<div class="ai ${ok?'ok':'no'}"><b>${i+1}.</b> ${q.q}<br>Jawaban siswa: <b>${L(sel)}. ${q.o[sel]}</b> ${ok?'✅':'❌'}${ok?'':`<br>Kunci jawaban: <b>${L(q.a)}. ${q.o[q.a]}</b>`}</div>`}).join('');
+  const tf=TF.map((t,i)=>{
+    const v=r.tf[i];
+    if(v===undefined)return `<div class="ai na"><b>${i+1}.</b> ${t.s}<br><i>Belum dijawab</i></div>`;
+    const ok=v===t.a;
+    return `<div class="ai ${ok?'ok':'no'}"><b>${i+1}.</b> ${t.s}<br>Jawaban siswa: <b>${v?'Benar':'Salah'}</b> ${ok?'✅':'❌'}${ok?'':` · Kunci: <b>${t.a?'Benar':'Salah'}</b>`}</div>`}).join('');
+  const cs=CASES.map((k,i)=>{
+    if(k.type==='uraian'){
+      const u=r.ct[i];
+      if(u===undefined)return `<div class="ai na"><b>Kasus ${i+1} (Uraian).</b> ${k.s}<br><b>${k.q}</b><br><i>Belum dijawab</i></div>`;
+      return `<div class="ai"><b>Kasus ${i+1} (Uraian).</b> ${k.s}<br><b>${k.q}</b><br>Jawaban siswa:<span style="white-space:pre-wrap;display:block;background:#fffdf0;border:1px dashed #c9a24b;border-radius:8px;padding:8px 10px;margin:4px 0">${esc(u)}</span><small><b>Pedoman penilaian:</b> ${k.k.join(' • ')}</small></div>`;
+    }
+    const v=r.cs[i];
+    if(v===undefined)return `<div class="ai na"><b>Kasus ${i+1}.</b> ${k.s}<br><i>Belum dijawab</i></div>`;
+    const ok=v===k.a;
+    return `<div class="ai ${ok?'ok':'no'}"><b>Kasus ${i+1}.</b> ${k.s}<br>Pilihan siswa: <b>${L(v)}. ${k.o[v]}</b> ${ok?'✅':'❌'}${ok?'':`<br>Pilihan tepat: <b>${L(k.a)}. ${k.o[k.a]}</b>`}</div>`}).join('');
+  const ref=REFQ.map((q,i)=>`<div class="ai ${r.ref?'':'na'}"><b>${i+1}. ${q}</b><br>${r.ref?`<span style="white-space:pre-wrap">${esc(r.ref['rf'+(i+1)])||'<i>(kosong)</i>'}</span>`:'<i>Belum mengisi refleksi</i>'}</div>`).join('');
+  $('#modalBox').className='box wide';
+  $('#modalBox').innerHTML=`<button class="x" onclick="closeModal()" aria-label="Tutup">✕</button>
+   <h3>${esc(r.name)}</h3><div style="color:var(--brown3);font-size:.92rem">Kelas: ${esc(r.kelas)||'-'} · Terakhir aktif: ${fmtDate(r.updated)} · Percobaan kuis ulang: ${r.attempts}${r.finishedAt?' · Selesai: '+fmtDate(r.finishedAt):''}</div>
+   <div class="gh"><div><b>${c.pct}%</b>Progres belajar</div><div><b>${r.visited.length}/5</b>Ruang dikunjungi</div><div><b>${c.q}/${QUIZ.length}</b>Kuis</div><div><b>${c.t}/${TF.length}</b>Benar/Salah</div><div><b>${c.c}/${CASE_MC}</b>Studi kasus</div><div><b>${c.nilai}</b>Nilai</div></div>
+   <p style="font-size:.9rem"><b>Ruang yang dikunjungi:</b> ${r.visited.length?ROOMS.filter(x=>r.visited.includes(x.id)).map(x=>'Ruang '+x.no).join(', '):'belum ada'}</p>
+   <h4>📝 A. Jawaban Kuis</h4>${quiz}
+   <h4>✔️ B. Jawaban Benar/Salah</h4>${tf}
+   <h4>📚 C. Jawaban Studi Kasus</h4>${cs}
+   <h4>💭 D. Refleksi Diri</h4>${ref}`;
+  $('#modal').classList.add('show');
+}
+function csvCell(v){let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function exportCSV(){
+  const list=Object.values(loadDB());
+  if(!list.length){alert('Belum ada data siswa untuk diekspor.');return}
+  const head=['Nama','Kelas','Progres (%)','Ruang Dikunjungi','Skor Kuis','Skor Benar/Salah','Skor Studi Kasus','Nilai','Terakhir Aktif',...QUIZ.map((_,i)=>'Kuis '+(i+1)),...TF.map((_,i)=>'B/S '+(i+1)),...CASES.map((_,i)=>'Kasus '+(i+1)),'Refleksi 1','Refleksi 2','Refleksi 3'];
+  const rows=list.map(r=>{const c=calc(r);return [r.name,r.kelas,c.pct,r.visited.length,c.q,c.t,c.c,c.nilai,fmtDate(r.updated),
+    ...QUIZ.map((_,i)=>r.quiz[i]===undefined?'':L(r.quiz[i])),...TF.map((_,i)=>r.tf[i]===undefined?'':(r.tf[i]?'Benar':'Salah')),...CASES.map((k,i)=>k.type==='uraian'?(r.ct[i]||''):(r.cs[i]===undefined?'':L(r.cs[i]))),
+    r.ref?r.ref.rf1:'',r.ref?r.ref.rf2:'',r.ref?r.ref.rf3:''].map(csvCell).join(',')});
+  const csv='\ufeff'+[head.map(csvCell).join(','),...rows].join('\r\n');
+  download(new Blob([csv],{type:'text/csv;charset=utf-8'}),'hasil-belajar-siswa.csv');
+}
+async function importFiles(files){
+  let added=0,upd=0,bad=0;
+  for(const f of files){
+    try{
+      const data=JSON.parse(await f.text());
+      const r=mergeRecs(Array.isArray(data)?data:[data]);added+=r.added;upd+=r.upd;bad+=r.bad;
+    }catch(e){bad++}
+  }
+  renderGuru();
+  alert(`Impor selesai: ${added} siswa baru, ${upd} diperbarui${bad?`, ${bad} file/data tidak valid`:''}.`);
+}
+function showPaste(){
+  $('#modalBox').className='box';
+  $('#modalBox').innerHTML=`<button class="x" onclick="closeModal()" aria-label="Tutup">✕</button>
+   <h3>📋 Tempel Kode Hasil Siswa</h3>
+   <p style="font-size:.93rem">Tempel satu atau banyak kode yang dikirim siswa (misalnya dari WhatsApp). Kode diawali <b>MEK1:</b> atau <b>MEK2:</b>. Pesan tambahan di sekitar kode tidak masalah.</p>
+   <textarea id="pasteBox" style="min-height:160px;font-size:.8rem" placeholder="Tempel di sini..."></textarea>
+   <div style="text-align:right"><button class="btn btn-teal" id="pasteGo">Masukkan Data</button></div><div id="pasteMsg" style="margin-top:8px"></div>`;
+  $('#modal').classList.add('show');
+  $('#pasteGo').onclick=async()=>{
+    const codes=($('#pasteBox').value.match(/MEK[12]:[A-Za-z0-9+\/=]+/g)||[]);
+    if(!codes.length){$('#pasteMsg').innerHTML='<div class="fb no">Kode tidak ditemukan. Pastikan kode diawali MEK1: atau MEK2:.</div>';return}
+    const recs=[];let bad=0;
+    for(const c of codes){try{recs.push(await decRec(c))}catch(e){bad++}}
+    const r=mergeRecs(recs);renderGuru();
+    $('#pasteMsg').innerHTML=`<div class="fb ${r.added+r.upd?'ok':'no'}">${r.added} siswa baru, ${r.upd} diperbarui${(bad+r.bad)?`, ${bad+r.bad} kode tidak valid (mungkin terpotong atau browser tidak mendukung)`:''}.</div>`;
+  };
+}
+async function showShare(){
+  const code=await encRec(me),txt='Hasil Museum Etos Kerja - '+me.name+(me.kelas?' ('+me.kelas+')':'')+'\n'+code;
+  $('#modalBox').className='box';
+  $('#modalBox').innerHTML=`<button class="x" onclick="closeModal()" aria-label="Tutup">✕</button>
+   <h3>📤 Kirim Hasil ke Guru</h3>
+   <p style="font-size:.93rem">Salin pesan di bawah ini, lalu kirim ke gurumu lewat WhatsApp. Gurumu akan menempelkannya di Panel Guru. Kirim ulang bila kamu sudah menambah jawaban baru.</p>
+   <textarea id="shCode" readonly style="min-height:130px;font-size:.75rem;word-break:break-all">${esc(txt)}</textarea>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-gold btn-sm" id="shCopy">📋 Salin</button>
+   <a class="btn btn-dark btn-sm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 Buka WhatsApp</a>
+   ${navigator.share?'<button class="btn btn-dark btn-sm" id="shShare">📲 Bagikan</button>':''}</div><div id="shMsg" style="margin-top:8px"></div>`;
+  $('#modal').classList.add('show');
+  $('#shCopy').onclick=async()=>{
+    let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){const t=$('#shCode');t.select();try{ok=document.execCommand('copy')}catch(_){}}
+    $('#shMsg').innerHTML=ok?'<span class="pill">Tersalin ✓</span>':'<span class="pill">Tekan lama pada kotak lalu pilih Salin</span>';
+  };
+  const sh=$('#shShare');if(sh)sh.onclick=()=>navigator.share({title:'Hasil Belajar',text:txt}).catch(()=>{});
+}
+$('#gSearch').oninput=()=>renderGuru();
+$('#gRefresh').onclick=async()=>{
+  const b=$('#gRefresh');
+  if(CLOUD_URL){b.disabled=true;b.textContent='Memuat...';try{await cloudPull()}catch(e){alert('Gagal mengambil data dari server. Periksa koneksi internet atau alamat CLOUD_URL.')}b.disabled=false;b.textContent='⟳ Segarkan'}
+  renderGuru();
+};
+$('#gCode').onclick=showPaste;
+$('#gSheet').classList.toggle('hidden',!CLOUD_URL);
+$('#gSheet').onclick=openSheet;
+$('#gCsv').onclick=exportCSV;
+$('#gImport').onclick=()=>$('#gFile').click();
+$('#gFile').onchange=e=>{if(e.target.files.length)importFiles([...e.target.files]);e.target.value=''};
+$('#gClear').onclick=()=>{if(confirm('Hapus SEMUA data siswa di perangkat ini? Tindakan ini tidak dapat dibatalkan.')){safeDel(DB_KEY);renderGuru()}};
+$('#gBody').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.dataset.id;
+  if(b.dataset.act==='detail')openDetail(id);
+  if(b.dataset.act==='del'){const db=loadDB();const r=db[id];if(r&&confirm('Hapus data milik '+r.name+'?')){delete db[id];saveDB(db);renderGuru()}}
+};
+
+/* ================= NILAI ETOS ================= */
+function buildValues(){
+  $('#values').innerHTML=VALUES.map((v,i)=>`
+   <div class="val" id="val${i}">
+     <button class="hd" onclick="toggleVal(${i})" aria-expanded="false"><span class="no">${i+1}</span>${v.t}<span class="pl">+</span></button>
+     <div class="bd"><div><p>${v.d}</p><div class="ex"><b>Contoh penerapan:</b> ${v.e}</div></div></div>
+   </div>`).join('');
+}
+function toggleVal(i){
+  const el=$('#val'+i),bd=el.querySelector('.bd'),open=el.classList.toggle('open');
+  bd.style.maxHeight=open?bd.scrollHeight+'px':'0';
+  el.querySelector('.hd').setAttribute('aria-expanded',open);
+}
+
+/* ================= TOKOH ANIMASI ================= */
+function hat(kind,c,d){
+  if(kind==='tall')return `<path d="M66 82L70 30Q100 18 130 30L134 82Q100 72 66 82Z" fill="${c}"/><path d="M66 82Q100 72 134 82" stroke="${d}" stroke-width="7" fill="none"/><circle cx="100" cy="46" r="5" fill="${d}"/>`;
+  return `<ellipse cx="100" cy="64" rx="42" ry="23" fill="${c}"/><path d="M60 70Q100 92 140 70" stroke="${d}" stroke-width="5" fill="none"/><path d="M68 56Q100 40 132 56" stroke="${d}" stroke-width="2.5" fill="none" opacity=".6"/>`
+    +(kind==='tail'?`<path d="M134 70Q160 96 150 136Q142 108 128 88Z" fill="${c}" stroke="${d}" stroke-width="1.5"/>`:'');
+}
+function bodySVG(o){return `<path d="M28 240Q30 158 100 146Q170 158 172 240Z" fill="${o.robe}"/><path d="M80 147Q100 174 120 147" stroke="${o.trim}" stroke-width="7" fill="none"/><path d="M36 212Q100 192 164 212" stroke="${o.sash}" stroke-width="9" fill="none"/>`}
+function headSVG(o){return `<g class="bob">
+ <rect x="90" y="122" width="20" height="26" rx="6" fill="${o.skin}"/>
+ <ellipse cx="66" cy="102" rx="6" ry="9" fill="${o.skin}"/><ellipse cx="134" cy="102" rx="6" ry="9" fill="${o.skin}"/>
+ <circle cx="100" cy="100" r="34" fill="${o.skin}"/>
+ <circle cx="84" cy="108" r="6" fill="#e98b7a" opacity=".35"/><circle cx="116" cy="108" r="6" fill="#e98b7a" opacity=".35"/>
+ <path d="M67 108Q68 152 100 158Q132 152 133 108Q122 130 100 130Q78 130 67 108Z" fill="${o.beard}"/>
+ <path d="M83 119Q100 109 117 119Q100 125 83 119Z" fill="${o.beard}"/>
+ <path d="M92 126Q100 135 108 126Q100 129 92 126Z" fill="#7a2f2f"/>
+ <path d="M100 99Q95 112 101 114" stroke="#b9855a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <g class="blink"><ellipse cx="86" cy="97" rx="4.5" ry="5.5" fill="#1f130a"/><ellipse cx="114" cy="97" rx="4.5" ry="5.5" fill="#1f130a"/><circle cx="87.5" cy="95" r="1.5" fill="#fff"/><circle cx="115.5" cy="95" r="1.5" fill="#fff"/></g>
+ <path d="M79 90Q86 86 93 90M107 90Q114 86 121 90" stroke="${o.brow}" stroke-width="3" fill="none" stroke-linecap="round"/>
+ ${o.hat}</g>`}
+const CH=[
+ /* Ibnu Sina: dokter dengan labu ramuan & buku */
+ {name:'Ibnu Sina',bg:'#1e4a45',robe:'#2f6f5a',trim:'#e8c875',sash:'#e8c875',skin:'#e0ab7c',beard:'#e9e4d6',brow:'#cfc8b6',hat:hat('turban','#f4ead0','#c9a24b'),
+  back:`<path d="M20 240V90Q20 20 100 12Q180 20 180 90V240" fill="none" stroke="#e8c875" stroke-opacity=".35" stroke-width="3"/><g fill="#ffe9a8"><circle class="twinkle" cx="28" cy="34" r="2.5"/><circle class="twinkle" style="animation-delay:.8s" cx="172" cy="40" r="2"/><circle class="twinkle" style="animation-delay:1.4s" cx="150" cy="18" r="3"/></g>`,
+  front:`<path d="M62 162Q24 172 26 204L48 206Q50 188 72 178Z" fill="#265a49"/>
+   <g><rect x="24" y="180" width="62" height="38" rx="3" fill="#7a3a1c" stroke="#e8c875" stroke-width="2"/><rect x="30" y="186" width="50" height="26" fill="#f6ecd7"/><line x1="55" y1="186" x2="55" y2="212" stroke="#c9a24b"/><rect class="pg" x="55" y="186" width="25" height="26" fill="#efe0c0" stroke="#c9a24b" stroke-width=".8"/></g>
+   <circle cx="30" cy="216" r="7" fill="#e0ab7c"/>
+   <g class="arm1" style="transform-origin:140px 160px"><path d="M138 158Q178 166 178 206L156 208Q156 186 132 176Z" fill="#265a49"/>
+   <path d="M162 150h8v18l12 30q2 5-4 5h-24q-6 0-4-5l12-30z" fill="#c8ffe6" fill-opacity=".35" stroke="#e8c875" stroke-width="2"/>
+   <path d="M153 190L179 190L182 198Q184 203 178 203L154 203Q148 203 150 198Z" fill="#5fd18a" opacity=".85"/>
+   <circle class="rise" cx="164" cy="190" r="2.5" fill="#bff5d0"/><circle class="rise" style="animation-delay:.9s" cx="172" cy="194" r="2" fill="#bff5d0"/><circle class="rise" style="animation-delay:1.8s" cx="168" cy="186" r="3" fill="#bff5d0"/>
+   <circle cx="166" cy="205" r="8" fill="#e0ab7c"/></g>`},
+ /* Al-Khawarizmi: ahli matematika menulis di gulungan */
+ {name:'Al-Khawarizmi',bg:'#4a3524',robe:'#2c4f8c',trim:'#e8c875',sash:'#e8c875',skin:'#d9a577',beard:'#2f2016',brow:'#2f2016',hat:hat('tall','#8a2f2f','#e8c875'),
+  back:`<g font-family="Amiri,serif" font-size="18" fill="#ffe9a8"><text class="floatnum" x="24" y="70">√</text><text class="floatnum" style="animation-delay:1.2s" x="164" y="80">x²</text><text class="floatnum" style="animation-delay:2.4s" x="150" y="40">0</text><text class="floatnum" style="animation-delay:.6s" x="30" y="120">1</text><text class="floatnum" style="animation-delay:1.8s" x="168" y="130">÷</text></g>`,
+  front:`<path d="M62 162Q24 172 26 200L48 202Q50 186 72 178Z" fill="#244476"/>
+   <g><rect x="32" y="188" width="136" height="44" rx="5" fill="#f6ecd7" stroke="#c9a24b" stroke-width="2"/><rect x="26" y="184" width="12" height="52" rx="6" fill="#c9a24b"/><rect x="162" y="184" width="12" height="52" rx="6" fill="#c9a24b"/><text x="100" y="206" text-anchor="middle" font-family="Lora,serif" font-size="12" fill="#3b2414">x² + 3x = 10</text><path d="M52 220h96" stroke="#7a5232" stroke-width="2" stroke-dasharray="4 3"/></g>
+   <circle cx="32" cy="198" r="7" fill="#d9a577"/>
+   <g class="write" style="transform-origin:140px 160px"><path d="M138 158Q176 168 172 198L150 200Q152 182 132 176Z" fill="#244476"/><path d="M160 200L186 166" stroke="#f6ecd7" stroke-width="3" stroke-linecap="round"/><path d="M186 166Q200 166 192 182Q182 186 178 176Z" fill="#fff3cf" stroke="#c9a24b" stroke-width="1"/><circle cx="160" cy="199" r="8" fill="#d9a577"/></g>`},
+ /* Ibnu Al-Haitsam: cahaya, lensa, dan kamera gelap */
+ {name:'Ibnu Al-Haitsam',bg:'#20233f',robe:'#7a2f4f',trim:'#e8c875',sash:'#c9a24b',skin:'#cf9a6c',beard:'#3a2a1c',brow:'#3a2a1c',hat:hat('tail','#e8d3a0','#b08a3e'),
+  back:`<g fill="#ffe9a8"><circle class="twinkle" cx="24" cy="30" r="2.5"/><circle class="twinkle" style="animation-delay:1s" cx="48" cy="60" r="2"/><circle class="twinkle" style="animation-delay:1.6s" cx="22" cy="100" r="2"/></g>
+   <g><circle class="pulse" cx="176" cy="30" r="12" fill="#ffd76a"/><g class="twinkle" stroke="#ffd76a" stroke-width="2.5" stroke-linecap="round"><line x1="176" y1="10" x2="176" y2="4"/><line x1="156" y1="30" x2="150" y2="30"/><line x1="161" y1="15" x2="157" y2="11"/><line x1="191" y1="15" x2="195" y2="11"/></g></g>
+   <g stroke="#ffe9a8" stroke-width="2.5"><line class="beam" x1="172" y1="44" x2="158" y2="152"/><line class="beam" x1="182" y1="44" x2="170" y2="152"/></g>`,
+  front:`<path d="M62 162Q24 172 26 204L48 206Q50 188 72 178Z" fill="#652640"/>
+   <g><rect x="22" y="186" width="52" height="38" rx="4" fill="#2a190d" stroke="#e8c875" stroke-width="2"/><circle cx="74" cy="205" r="3" fill="#ffe9a8"/><path class="pulse" d="M38 196l9 15 9-15z" fill="#ffd76a"/></g>
+   <line class="beam" x1="142" y1="178" x2="77" y2="205" stroke="#ffe9a8" stroke-width="2.5"/>
+   <circle cx="28" cy="222" r="7" fill="#cf9a6c"/>
+   <g class="arm2" style="transform-origin:140px 160px"><path d="M138 158Q172 164 170 196L150 198Q152 180 132 174Z" fill="#652640"/><line x1="156" y1="186" x2="158" y2="198" stroke="#e8c875" stroke-width="5" stroke-linecap="round"/><circle cx="156" cy="170" r="17" fill="#bfe8ff" fill-opacity=".3" stroke="#e8c875" stroke-width="4"/><path d="M146 164Q150 158 158 158" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/><circle cx="158" cy="198" r="8" fill="#cf9a6c"/></g>`}
+];
+function charSVG(i){const o=CH[i];return `<svg viewBox="0 0 200 240" role="img" aria-label="Ilustrasi animasi ${o.name}"><rect width="200" height="240" fill="${o.bg}"/><circle class="pulse" cx="100" cy="110" r="88" fill="#ffe9a8" opacity=".14"/>${o.back}${bodySVG(o)}${headSVG(o)}${o.front}</svg>`}
+
+function buildTokoh(){
+  $('#tokohGrid').innerHTML=TOKOH.map((t,i)=>`
+   <button class="tokoh" onclick="openTokoh(${i})">
+     <div class="frame-pic">${charSVG(i)}</div>
+     <h3>${t.n}</h3><div class="yr">${t.yr}</div><span class="hint">Klik untuk membuka profil</span>
+   </button>`).join('');
+}
+function openTokoh(i){
+  const t=TOKOH[i];
+  $('#modalBox').className='box';
+  $('#modalBox').innerHTML=`<button class="x" onclick="closeModal()" aria-label="Tutup">✕</button>
+   <div class="figbig">${charSVG(i)}</div>
+   <h3>${t.n}</h3><div style="color:var(--brown3);font-size:.92rem">(${t.lat}) · ${t.yr}<br>${t.asal}</div>
+   <h4>📖 Biografi Singkat</h4><p>${t.bio}</p>
+   <h4>🔬 Kontribusi dalam Ilmu Pengetahuan</h4><ul style="margin-left:20px">${t.kon.map(k=>`<li>${k}</li>`).join('')}</ul>
+   <h4>💪 Sikap Kerja Keras dan Ketekunan</h4><p>${t.tek}</p>
+   <h4>🌟 Nilai yang Dapat Kamu Terapkan</h4><div class="nilai">${t.nil.map(n=>`<span>${n}</span>`).join('')}</div>
+   <p style="margin-top:14px;font-size:.88rem;font-style:italic">Catatan: tahun hidup tokoh merupakan perkiraan sejarah. Gambar adalah ilustrasi kartun.</p>`;
+  $('#modal').classList.add('show');
+}
+function closeModal(){$('#modal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ================= VIDEO ================= */
+function buildVideos(){
+  $$('.video').forEach(box=>{
+    const id=VIDEOS[box.dataset.video];
+    box.innerHTML=`<div class="frame"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Video pembelajaran" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="ctl"><a class="btn btn-line" target="_blank" rel="noopener" href="https://youtu.be/${id}" style="text-decoration:none">Buka di YouTube ↗</a></div>
+      <div class="cap">Jika video tidak tampil, klik tombol di atas untuk menontonnya langsung di YouTube.</div>`;
+  });
+}
+
+/* ================= EVALUASI ================= */
+function tabTo(t){
+  $$('#evalTabs button').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  $$('.etab').forEach(e=>e.classList.remove('show'));
+  $('#tab'+t).classList.add('show');
+}
+$$('#evalTabs button').forEach(b=>b.onclick=()=>tabTo(b.dataset.t));
+
+function renderQuiz(){
+  const box=$('#quizBox'),n=me.quiz.length;
+  if(n>=QUIZ.length){
+    const s=calc(me).q;
+    box.innerHTML=`<div style="text-align:center"><h3>Kuis Selesai!</h3><div class="score-big">${s} / ${QUIZ.length}</div>
+      <p>${s>=18?'Luar biasa! Pemahamanmu sangat baik.':s>=14?'Bagus! Sedikit lagi sempurna.':s>=10?'Cukup baik. Ulangi materi yang masih kurang paham.':'Jangan menyerah. Pelajari kembali ruang-ruang museum, lalu coba lagi.'}</p>
+      <button class="btn btn-dark" onclick="resetQuiz()">Ulangi Kuis</button> <button class="btn btn-gold" onclick="tabTo('B')">Lanjut ke Benar/Salah →</button></div>`;
+    return;
+  }
+  const q=QUIZ[n];
+  box.innerHTML=`<div class="qmeta"><span>Soal ${n+1} dari ${QUIZ.length}</span><span>Skor sementara: ${calc(me).q}</span></div>
+   <div class="qbar"><i style="width:${n/QUIZ.length*100}%"></i></div>
+   <div class="q">${q.q}</div>
+   ${q.o.map((o,i)=>`<button class="opt" data-i="${i}">${L(i)}. ${o}</button>`).join('')}
+   <div id="fb"></div>`;
+  $$('#quizBox .opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i===q.a;
+    $$('#quizBox .opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add('right')});
+    if(!ok)b.classList.add('wrong');
+    me.quiz.push(i);persist();reactFx(b,ok);
+    $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ Benar!':'❌ Kurang tepat.'}</b> ${q.e}</div>
+      <div style="text-align:right;margin-top:12px"><button class="btn btn-gold" id="nx">${n===QUIZ.length-1?'Lihat Skor':'Soal Berikutnya →'}</button></div>`;
+    $('#nx').onclick=()=>{const last=me.quiz.length>=QUIZ.length;renderQuiz();checkDone();if(last&&calc(me).q>=14){Snd.sfx('win');confetti(60)}};
+    checkDone();
+  });
+}
+function resetQuiz(){me.quiz=[];me.attempts=(me.attempts||0)+1;persist();renderQuiz();checkDone()}
+
+function renderTF(){
+  $('#tfBox').innerHTML=TF.map((t,i)=>`<div class="tf"><b>${i+1}.</b> ${t.s}
+    <div class="btns" data-i="${i}"><button data-v="1">Benar</button><button data-v="0">Salah</button></div><div id="tfe${i}"></div></div>`).join('');
+  $$('#tfBox .btns button').forEach(b=>b.onclick=()=>{
+    const i=+b.parentElement.dataset.i;
+    if(i in me.tf)return;
+    me.tf[i]=b.dataset.v==='1';persist();applyTF(i);reactFx(b,me.tf[i]===TF[i].a);showTFScore();checkDone();
+  });
+  Object.keys(me.tf).forEach(i=>applyTF(+i));
+  showTFScore();
+}
+function applyTF(i){
+  const v=me.tf[i],t=TF[i],ok=v===t.a;
+  $$(`#tfBox .btns[data-i="${i}"] button`).forEach(x=>{
+    const xv=x.dataset.v==='1';x.disabled=true;
+    if(xv===t.a)x.classList.add('right');else if(xv===v)x.classList.add('wrong');
+  });
+  $('#tfe'+i).innerHTML=`<div class="fb ${ok?'ok':'no'}">${t.e}</div>`;
+}
+function showTFScore(){
+  if(Object.keys(me.tf).length<TF.length){$('#tfScore').innerHTML='';return}
+  $('#tfScore').innerHTML=`<div class="panel" style="text-align:center"><h3>Skor Benar/Salah: ${calc(me).t} / ${TF.length}</h3><button class="btn btn-gold" onclick="tabTo('C')">Lanjut ke Studi Kasus →</button></div>`;
+}
+function renderCases(){
+  $('#caseBox').innerHTML=CASES.map((c,ci)=>c.type==='uraian'
+   ?`<div class="case"><h4>Kasus ${ci+1} <span class="pill">Uraian</span></h4><div class="sk">${c.s}</div><b>${c.q}</b>
+    <textarea id="ur${ci}" maxlength="2000" placeholder="Tulis jawabanmu dengan bahasa sendiri (minimal 2–3 kalimat)..."></textarea>
+    <div style="text-align:right"><button class="btn btn-dark btn-sm" data-ur="${ci}">Kirim Jawaban</button></div><div id="ce${ci}"></div></div>`
+   :`<div class="case"><h4>Kasus ${ci+1} <span class="pill">Pilihan ganda</span></h4><div class="sk">${c.s}</div><b>Apa yang sebaiknya dilakukan?</b>
+    ${c.o.map((o,i)=>`<button class="opt" data-c="${ci}" data-i="${i}">${L(i)}. ${o}</button>`).join('')}<div id="ce${ci}"></div></div>`).join('');
+  $$('#caseBox .opt').forEach(b=>b.onclick=()=>{
+    const ci=+b.dataset.c;
+    if(ci in me.cs)return;
+    me.cs[ci]=+b.dataset.i;persist();applyCase(ci);reactFx(b,me.cs[ci]===CASES[ci].a);showCaseScore();checkDone();
+  });
+  $$('#caseBox [data-ur]').forEach(b=>b.onclick=()=>{
+    const ci=+b.dataset.ur;
+    if(ci in me.ct)return;
+    const v=$('#ur'+ci).value.trim();
+    if(v.length<30){alert('Jawabanmu masih terlalu singkat. Tulis jawaban yang lebih lengkap (minimal 2–3 kalimat) agar gurumu dapat menilainya.');return}
+    const r=b.getBoundingClientRect();
+    me.ct[ci]=v;persist();applyUr(ci);Snd.sfx('win');confetti(26,r.left+r.width/2,r.top);showCaseScore();checkDone();
+  });
+  Object.keys(me.cs).forEach(ci=>applyCase(+ci));
+  Object.keys(me.ct).forEach(ci=>applyUr(+ci));
+  showCaseScore();
+}
+function applyUr(ci){
+  const c=CASES[ci],t=$('#ur'+ci);if(!t)return;
+  t.value=me.ct[ci];t.disabled=true;
+  const btn=$(`#caseBox [data-ur="${ci}"]`);if(btn)btn.remove();
+  $('#ce'+ci).innerHTML=`<div class="fb ok"><b>✍️ Jawabanmu sudah terkirim dan akan dibaca gurumu.</b><br>Bandingkan dengan pedoman jawaban berikut:<ul style="margin:6px 0 0 20px">${c.k.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+function applyCase(ci){
+  const v=me.cs[ci],c=CASES[ci],ok=v===c.a;
+  $$(`#caseBox .opt[data-c="${ci}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add('right');else if(+x.dataset.i===v)x.classList.add('wrong')});
+  $('#ce'+ci).innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ Pilihan yang baik.':'❌ Belum tepat.'}</b> ${c.e}</div>`;
+}
+function showCaseScore(){
+  if(!calc(me).cDone){$('#caseScore').innerHTML='';return}
+  $('#caseScore').innerHTML=`<div class="panel" style="text-align:center"><h3>Skor Pilihan Ganda: ${calc(me).c} / ${CASE_MC}</h3><p>Jawaban uraian: ${calc(me).ur} / ${CASE_UR} terkirim (dinilai oleh gurumu).</p><button class="btn btn-gold" onclick="tabTo('D')">Lanjut ke Refleksi →</button></div>`;
+}
+$('#saveRef').onclick=()=>{
+  const v=['rf1','rf2','rf3'].map(id=>$('#'+id).value.trim());
+  if(v.some(x=>x.length<3)){alert('Silakan jawab ketiga pertanyaan refleksi terlebih dahulu.');return}
+  me.ref={rf1:v[0],rf2:v[1],rf3:v[2]};persist();
+  $('#refMsg').classList.remove('hidden');checkDone();
+};
+function checkDone(){
+  if(!me)return;
+  const c=calc(me);
+  [['A',c.qDone],['B',c.tDone],['C',c.cDone],['D',c.rDone]].forEach(([k,v])=>$(`#evalTabs button[data-t="${k}"]`).classList.toggle('ok',v));
+  const left=[!c.qDone&&'Kuis',!c.tDone&&'Benar/Salah',!c.cDone&&'Studi Kasus',!c.rDone&&'Refleksi'].filter(Boolean);
+  $('#btnResult').disabled=left.length>0;
+  $('#doneInfo').textContent=left.length?'Selesaikan dulu: '+left.join(', ')+'.':'Semua bagian selesai. Silakan lihat hasil belajarmu!';
+  updateUI();
+}
+function initEval(){
+  renderQuiz();renderTF();renderCases();
+  ['rf1','rf2','rf3'].forEach(id=>$('#'+id).value=(me.ref&&me.ref[id])||'');
+  $('#refMsg').classList.toggle('hidden',!me.ref);
+  $('#resultBox').innerHTML='';
+  tabTo('A');checkDone();
+}
+$('#btnResult').onclick=()=>{
+  const c=calc(me),pct=c.nilai;
+  let lvl,msg;
+  if(pct>=85){lvl='Istimewa';msg='Barakallahu fiik! Ilmu yang kamu pelajari harus diamalkan. Teruslah berlomba dalam kebaikan, bekerjalah dengan jujur dan sungguh-sungguh, lalu serahkan hasilnya kepada Allah.'}
+  else if(pct>=70){lvl='Baik';msg='Alhamdulillah, pemahamanmu sudah baik. Terus asah ketekunan dan istiqamah, karena amal yang rutin lebih dicintai Allah walau sedikit.'}
+  else if(pct>=50){lvl='Cukup';msg='Kamu sudah di jalur yang benar. Kunjungi lagi ruang-ruang museum yang masih terasa sulit. Setiap usaha belajar adalah ibadah, jangan berhenti.'}
+  else{lvl='Perlu Belajar Lagi';msg='Jangan berkecil hati. Ibnu Al-Haitsam pun mengulang percobaan berkali-kali. Jelajahi museum sekali lagi dengan tenang, lalu coba kembali.'}
+  $('#resultBox').innerHTML=`<div class="result"><h3>Hasil Belajarmu</h3>
+    <div class="score-big" style="color:var(--gold2)">${pct}</div><div class="pill">${lvl}</div>
+    <div class="rows"><div><b>${c.q}/${QUIZ.length}</b>Kuis</div><div><b>${c.t}/${TF.length}</b>Benar/Salah</div><div><b>${c.c}/${CASE_MC}</b>Studi Kasus</div><div><b>${c.pct}%</b>Progres Belajar</div></div>
+    <div class="mot">${msg}</div>
+    <div class="mot" style="font-style:normal;font-size:.95rem;text-align:left"><b>Tekad perbaikanmu:</b> ${esc(me.ref?me.ref.rf3:'')}</div>
+    <p style="margin-top:14px;font-family:'Amiri',serif;font-size:1.6rem;direction:rtl;color:var(--gold2)">فَاسْتَبِقُوا الْخَيْرَاتِ</p>
+    <div style="margin-top:12px"><button class="btn btn-gold" onclick="home()">Ke Dashboard</button> <button class="btn btn-line" onclick="go('peta')">Kembali ke Peta</button></div></div>`;
+  $('#resultBox').scrollIntoView({behavior:'smooth'});
+  Snd.sfx('win');confetti(70);
+};
+
+/* ================= SUARA, MUSIK & EFEK ================= */
+const BGM_URL=''; // opsional: isi alamat file musik (mp3) untuk mengganti musik sintetis bawaan
+const Snd=(()=>{
+  let ctx=null,master,mus,sfxg,rev,noise,timer=null,step=0,nextT=0,idx=4,drone=null,audioEl=null,playing=false;
+  const musOn=()=>safeGet('mek_music')!=='0', sfxOn=()=>safeGet('mek_sfx')!=='0';
+  const SC=[0,1,4,5,7,8,10,12,13,16,17,19];          // tangga nada Hijaz dari D
+  const hz=s=>293.66*Math.pow(2,s/12);
+  function ensure(){
+    if(ctx)return true;
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    try{ctx=new AC()}catch(e){return false}
+    master=ctx.createGain();master.gain.value=.9;master.connect(ctx.destination);
+    mus=ctx.createGain();mus.gain.value=0;mus.connect(master);
+    sfxg=ctx.createGain();sfxg.gain.value=.9;sfxg.connect(master);
+    const len=Math.floor(ctx.sampleRate*2.2),ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}
+    rev=ctx.createConvolver();rev.buffer=ir;const rg=ctx.createGain();rg.gain.value=.4;rev.connect(rg);rg.connect(master);
+    const nl=Math.floor(ctx.sampleRate*.2);noise=ctx.createBuffer(1,nl,ctx.sampleRate);
+    const nd=noise.getChannelData(0);for(let i=0;i<nl;i++)nd[i]=Math.random()*2-1;
+    return true;
+  }
+  function tone(dest,t,f,dur,vel,type,lp,send){
+    const o=ctx.createOscillator(),g=ctx.createGain(),fl=ctx.createBiquadFilter();
+    o.type=type;o.frequency.setValueAtTime(f,t);fl.type='lowpass';fl.frequency.value=lp;
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vel,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(fl);fl.connect(g);g.connect(dest);
+    if(send){const s=ctx.createGain();s.gain.value=send;g.connect(s);s.connect(rev)}
+    o.start(t);o.stop(t+dur+.05);
+  }
+  const pluck=(t,f,d)=>{tone(mus,t,f,d,.2,'triangle',2400,.5);tone(mus,t,f*2,d*.5,.05,'sine',4000,.3)};
+  function dum(t,v){const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(55,t+.18);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.28);o.connect(g);g.connect(mus);o.start(t);o.stop(t+.3)}
+  function tek(t,v){const s=ctx.createBufferSource();s.buffer=noise;const h=ctx.createBiquadFilter();h.type='bandpass';h.frequency.value=3200;h.Q.value=1.2;const g=ctx.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+.07);s.connect(h);h.connect(g);g.connect(mus);s.start(t);s.stop(t+.1)}
+  function schedule(){
+    if(!ctx)return;
+    while(nextT<ctx.currentTime+.7){
+      const s=step%8,bar=Math.floor(step/8)%8;
+      if(s===0||s===4)dum(nextT,s===0?.55:.4);
+      if(s===2||s===6)tek(nextT,.16);
+      if(s===3||s===7)tek(nextT,.07);
+      let pl=(s===0)||([2,3,4,6].includes(s)&&Math.random()<.7);
+      if(bar%4===3&&s===6)pl=true;
+      if(pl){
+        if(s===0&&bar%4===0)idx=[0,4,7][Math.floor(Math.random()*3)];
+        else{const r=Math.random();idx+=r<.34?-1:r<.68?1:r<.78?-2:r<.88?2:0}
+        idx=Math.max(0,Math.min(SC.length-1,idx));
+        let dur=s===0?1.1:.55;
+        if(bar%4===3&&s===6){idx=0;dur=1.6}
+        pluck(nextT,hz(SC[idx]),dur);
+      }
+      nextT+=.4;step++;
+    }
+  }
+  function startDrone(){
+    if(drone)return;
+    const g=ctx.createGain();g.gain.value=0;g.connect(mus);
+    const os=[[73.42,'sine',.11],[110,'triangle',.05],[146.83,'sine',.04]].map(([f,ty,v])=>{const o=ctx.createOscillator(),og=ctx.createGain();o.type=ty;o.frequency.value=f;og.gain.value=v;o.connect(og);og.connect(g);o.start();return o});
+    const lfo=ctx.createOscillator(),lg=ctx.createGain();lfo.frequency.value=.12;lg.gain.value=.03;lfo.connect(lg);lg.connect(g.gain);lfo.start();
+    g.gain.setTargetAtTime(.8,ctx.currentTime,2);
+    drone={g,os,lfo};
+  }
+  function stopDrone(){
+    if(!drone)return;const d=drone;drone=null;
+    d.g.gain.setTargetAtTime(0,ctx.currentTime,.3);
+    setTimeout(()=>{try{d.os.forEach(o=>o.stop());d.lfo.stop()}catch(e){}},1500);
+  }
+  function ui(){
+    const m=$('#btnMusic'),s=$('#btnSfx');
+    if(m){m.classList.toggle('off',!playing);m.classList.toggle('playing',playing)}
+    if(s)s.classList.toggle('off',!sfxOn());
+  }
+  function play(){
+    if(!musOn())return;
+    if(BGM_URL){
+      if(!audioEl){audioEl=new Audio(BGM_URL);audioEl.loop=true;audioEl.volume=.45}
+      audioEl.play().catch(()=>{});playing=true;ui();return;
+    }
+    if(!ensure())return;
+    if(ctx.state==='suspended')ctx.resume();
+    startDrone();
+    if(!timer){nextT=ctx.currentTime+.15;timer=setInterval(schedule,250)}
+    mus.gain.cancelScheduledValues(ctx.currentTime);mus.gain.setTargetAtTime(.7,ctx.currentTime,.6);
+    playing=true;ui();
+  }
+  function stop(){
+    playing=false;
+    if(audioEl)audioEl.pause();
+    if(ctx){mus.gain.setTargetAtTime(0,ctx.currentTime,.25);stopDrone();clearInterval(timer);timer=null}
+    ui();
+  }
+  function bell(t,f,dur,v){tone(sfxg,t,f,dur,v,'sine',6000,.5);tone(sfxg,t,f*2.01,dur*.6,v*.35,'sine',8000,.3)}
+  function sfx(kind){
+    if(!sfxOn()||!ensure())return;
+    if(ctx.state==='suspended')ctx.resume();
+    const t=ctx.currentTime+.02;
+    if(kind==='ok'){[659.25,783.99,987.77,1318.5].forEach((f,i)=>bell(t+i*.09,f,.9,.22))}
+    else if(kind==='bad'){tone(sfxg,t,233,.45,.28,'triangle',900,.2);tone(sfxg,t+.16,196,.6,.28,'triangle',700,.2);tone(sfxg,t+.16,98,.6,.2,'sine',400,0)}
+    else if(kind==='win'){[523.25,659.25,783.99,1046.5,1318.5,1567.98].forEach((f,i)=>bell(t+i*.11,f,1.2,.22));bell(t+.8,1046.5,1.6,.2)}
+    else if(kind==='step'){bell(t,880,.35,.06)}
+  }
+  function toggleMusic(){if(playing){safeSet('mek_music','0');stop()}else{safeSet('mek_music','1');play()}}
+  function toggleSfx(){const on=sfxOn();safeSet('mek_sfx',on?'0':'1');ui();if(!on)sfx('ok')}
+  function kick(){if(!musOn())return;if(!playing)play();else if(ctx&&ctx.state==='suspended')ctx.resume()}
+  document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else ctx.resume()});
+  return {sfx,toggleMusic,toggleSfx,kick,ui,autostart:()=>{if(musOn())play()}};
+})();
+/* Musik baru boleh bunyi setelah pengguna berinteraksi (aturan browser) */
+(function(){
+  const evs=['click','keydown','touchend'];
+  const first=()=>{evs.forEach(e=>document.removeEventListener(e,first,true));Snd.kick()};
+  evs.forEach(e=>document.addEventListener(e,first,true));
+})();
+
+const REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
+function wa(el,kf,o){if(REDUCE||!el||!el.animate)return;try{el.animate(kf,o)}catch(e){}}
+function confetti(n,x,y){
+  if(REDUCE)return;
+  const fx=$('#fx'),cols=['#e8c875','#c9a24b','#2f7a4d','#fffdf7','#a63d2f','#5fd18a'];
+  x=x==null?innerWidth/2:x;y=y==null?innerHeight*.4:y;
+  for(let i=0;i<n;i++){
+    const e=document.createElement('i'),a=Math.random()*Math.PI*2,d=60+Math.random()*(n>30?260:140);
+    e.className='cf';
+    e.style.cssText=`left:${x}px;top:${y}px;background:${cols[i%cols.length]};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d-40).toFixed(0)}px;--dy2:${(Math.sin(a)*d+140).toFixed(0)}px;--rot:${Math.round(Math.random()*720-360)}deg;animation-delay:${(Math.random()*.1).toFixed(2)}s`;
+    if(i%3===0)e.style.borderRadius='50%';
+    fx.appendChild(e);setTimeout(()=>e.remove(),1800);
+  }
+}
+function emoPop(x,y,t){
+  if(REDUCE)return;
+  const e=document.createElement('div');e.className='emo';e.textContent=t;e.style.left=x+'px';e.style.top=y+'px';
+  $('#fx').appendChild(e);setTimeout(()=>e.remove(),1300);
+}
+function reactFx(el,ok){
+  Snd.sfx(ok?'ok':'bad');
+  const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,box=el.closest('.qbox,.tf,.case');
+  if(ok){
+    wa(el,[{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});
+    wa(box,[{boxShadow:'0 0 0 0 rgba(47,122,77,.8)'},{boxShadow:'0 0 0 22px rgba(47,122,77,0)'}],{duration:900});
+    confetti(28,x,y);emoPop(x,y,'⭐');
+  }else{
+    wa(el,[{transform:'translateX(0)'},{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:500});
+    wa(box,[{boxShadow:'0 0 0 0 rgba(166,61,47,.8)'},{boxShadow:'0 0 0 22px rgba(166,61,47,0)'}],{duration:900});
+    emoPop(x,y,'💭');
+  }
+}
+
+/* Animasi muncul saat menggulir */
+const RV_SEL='.panel,.ayat,.room-card,.tokoh,.val,.stat,.tf,.case,.dash-top,.gtop,.cmp,.qbox,.chk .ci,.result';
+let io=null;
+function applyReveal(){
+  if(!('IntersectionObserver' in window))return;
+  if(!io)io=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.animationDelay=Math.min(i,5)*70+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+  $$(RV_SEL.split(',').map(s=>'.page.show '+s).join(',')).forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv');io.observe(el)}});
+}
+
+/* Hiasan gerbang: bintang melayang & lampion */
+(function(){
+  let h='';
+  for(let i=0;i<16;i++)h+=`<span class="sparkle" style="left:${Math.round(Math.random()*96)}%;font-size:${10+Math.round(Math.random()*16)}px;animation-duration:${9+Math.round(Math.random()*9)}s;animation-delay:${(Math.random()*10).toFixed(1)}s">${i%4===0?'☪':'✦'}</span>`;
+  ['6%','auto'].forEach((l,k)=>{h+=`<div class="lantern" style="${k?'right:6%':'left:6%'};animation-delay:${k*1.2}s"><div style="width:2px;height:${k?36:56}px;background:#e8c875;margin:auto"></div><div style="font-size:2.4rem;line-height:1">🏮</div></div>`});
+  $('#gate').insertAdjacentHTML('afterbegin',h);
+})();
+Snd.ui();
+
+/* ================= INIT ================= */
+buildValues();buildTokoh();buildVideos();
+(function restore(){
+  let ses=null;try{ses=JSON.parse(safeGet(SES_KEY)||'null')}catch(e){}
+  if(ses&&ses.role==='siswa'&&ses.id){
+    const db=loadDB();role='siswa';me=db[ses.id]||newRec(String(ses.name||'Siswa'),String(ses.kelas||''));enter();
+  }else if(ses&&ses.role==='guru'){
+    role='guru';me=newRec('Guru','');enter();
+  }
+})();
+</script>
+</body>
+</html>
